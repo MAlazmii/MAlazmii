@@ -2,26 +2,11 @@
 
 **MSc High Performance Computing · University of Edinburgh**
 
-For my dissertation, I ported a 2D CFD stencil to HIP and compared it with OpenMP target offload on an AMD MI210. Across seven grid sizes, the OpenMP-to-HIP runtime ratio narrowed from **2.01× to 1.03×**.
+## MSc dissertation
 
-**[Dissertation case study](https://github.com/MAlazmii/cfd-gpu-dissertation)** · [70 MI210 timings (CSV)](https://github.com/MAlazmii/cfd-gpu-dissertation/blob/main/data/mi210-timings.csv) · [Pinned projects](#pinned-projects)
+I ported a 2D CFD stencil to HIP and compared it with OpenMP offload on an AMD MI210. Across seven grid sizes, the OpenMP-to-HIP runtime ratio fell from **2.01× on the smallest grid to 1.03× on the largest**.
 
-<picture>
-  <source media="(max-width: 767px) and (prefers-reduced-motion: no-preference)" srcset="assets/heat-mpi-diffusion-mobile.gif">
-  <source media="(prefers-reduced-motion: no-preference)" srcset="assets/heat-mpi-diffusion.gif">
-  <source media="(max-width: 767px)" srcset="assets/projects/heat-mpi-mobile.png">
-  <img src="assets/heat-mpi-diffusion-still.png" alt="Heat MPI serial solver output on a 63 by 47 grid, showing the warm centre cooling over 2,000 steps on a fixed temperature scale" width="760">
-</picture>
-
-[Heat MPI](https://github.com/MAlazmii/heat-mpi) · 2,000 serial solver steps with fixed zero-temperature boundaries · Replay [mobile](assets/heat-mpi-diffusion-mobile.gif) or [desktop](assets/heat-mpi-diffusion.gif)
-
-## Selected projects
-
-### MSc dissertation
-
-**[HIP and OpenMP on an AMD MI210](https://github.com/MAlazmii/cfd-gpu-dissertation)**
-
-At the smallest grid, OpenMP averaged 184.0 µs per iteration and HIP averaged 91.4 µs. At the largest, the gap narrowed to 9,085.2 µs versus 8,816.8 µs. The case study includes all 70 timings and the model used to estimate effective bandwidth.
+**[Read the case study](https://github.com/MAlazmii/cfd-gpu-dissertation)** · [70 timing runs (CSV)](https://github.com/MAlazmii/cfd-gpu-dissertation/blob/main/data/mi210-timings.csv) · [Evidence release](https://github.com/MAlazmii/cfd-gpu-dissertation/releases/tag/evidence-v1.0.0)
 
 <details>
 <summary>Full MI210 comparison and tuning charts</summary>
@@ -36,9 +21,32 @@ At the smallest grid, OpenMP averaged 184.0 µs per iteration and HIP averaged 9
 
 </details>
 
-### Pinned projects
+## [Heat MPI](https://github.com/MAlazmii/heat-mpi)
 
-[MSc dissertation](https://github.com/MAlazmii/cfd-gpu-dissertation) · [Heat MPI](https://github.com/MAlazmii/heat-mpi) · [GPU Reduction](https://github.com/MAlazmii/gpu-reduction) · [Clustering Study](https://github.com/MAlazmii/clustering-study) · [MPI Sandpile](https://github.com/MAlazmii/mpi-sandpile-study) · [N-body Study](https://github.com/MAlazmii/nbody-performance-study)
+The serial solver’s temperature field over 2,000 steps on a 63 × 47 grid.
+
+<picture>
+  <source media="(max-width: 767px) and (prefers-reduced-motion: no-preference)" srcset="assets/heat-mpi-diffusion-mobile.gif">
+  <source media="(prefers-reduced-motion: no-preference)" srcset="assets/heat-mpi-diffusion.gif">
+  <source media="(max-width: 767px)" srcset="assets/projects/heat-mpi-mobile.png">
+  <img src="assets/heat-mpi-diffusion-still.png" alt="Heat MPI serial solver output on a 63 by 47 grid, showing the warm centre cooling over 2,000 steps on a fixed temperature scale" width="650">
+</picture>
+
+Replay the [mobile GIF](assets/heat-mpi-diffusion-mobile.gif) or [desktop GIF](assets/heat-mpi-diffusion.gif).
+
+<a name="selected-projects"></a>
+
+## Pinned projects
+
+- **[MSc Dissertation](https://github.com/MAlazmii/cfd-gpu-dissertation)** — HIP and OpenMP offload measured on an AMD MI210.
+- **[Heat MPI](https://github.com/MAlazmii/heat-mpi)** — Serial and parallel C solvers checked against complete reference grids.
+- **[GPU Reduction](https://github.com/MAlazmii/gpu-reduction)** — On an A100, median runtime rose from 0.025 ms to 0.846 ms with host–device transfers included.
+- **[Clustering Study](https://github.com/MAlazmii/clustering-study)** — 225 fits on synthetic data, including 150 partition checks against scikit-learn with identical initial centres.
+- **[MPI Sandpile](https://github.com/MAlazmii/mpi-sandpile-study)** — 12 parallel grids matched an independent serial reference cell for cell.
+- **[N-body Performance](https://github.com/MAlazmii/nbody-performance-study)** — Median runtime for 20 steps fell from 13.32 s to 0.78 s on an Apple M1.
+
+<details>
+<summary>View six project figures</summary>
 
 <p align="center">
 <a href="https://github.com/MAlazmii/cfd-gpu-dissertation">
@@ -84,6 +92,8 @@ At the smallest grid, OpenMP averaged 184.0 µs per iteration and HIP averaged 9
 </picture>
 </a>
 </p>
+
+</details>
 
 ## Other projects
 
