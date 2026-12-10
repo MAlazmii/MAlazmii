@@ -4,7 +4,7 @@
 
 For my dissertation, I ported a 2D CFD stencil to HIP and compared it with OpenMP target offload on an AMD MI210. Across seven grid sizes, the OpenMP-to-HIP runtime ratio narrowed from **2.01× to 1.03×**.
 
-**[Dissertation case study](https://github.com/MAlazmii/cfd-gpu-dissertation)** · [See the measured results](#msc-dissertation) · [Other projects](#other-projects)
+**[Dissertation case study](https://github.com/MAlazmii/cfd-gpu-dissertation)** · [See the measured results](#msc-dissertation) · [Pinned projects](#pinned-projects)
 
 <picture>
   <source media="(prefers-reduced-motion: no-preference)" srcset="assets/heat-mpi-diffusion.gif">
@@ -19,14 +19,14 @@ For my dissertation, I ported a 2D CFD stencil to HIP and compared it with OpenM
 
 **[HIP and OpenMP on an AMD MI210](https://github.com/MAlazmii/cfd-gpu-dissertation)**
 
-The smallest grid took a mean of 184.0 µs per iteration with OpenMP and 91.4 µs with HIP. At the largest, the means were 9,085.2 µs and 8,816.8 µs. The case study includes all 70 timings across seven grid sizes and the model used to estimate effective bandwidth.
+At the smallest grid, OpenMP averaged 184.0 µs per iteration and HIP averaged 91.4 µs. At the largest, the gap narrowed to 9,085.2 µs versus 8,816.8 µs. The case study includes all 70 timings and the model used to estimate effective bandwidth.
+
+<details>
+<summary>Full MI210 comparison and tuning charts</summary>
 
 <p align="center">
 <a href="https://github.com/MAlazmii/cfd-gpu-dissertation/blob/main/figures/mi210-comparison.png"><img src="assets/dissertation-mi210-comparison.png" alt="Measured MI210 iteration times across seven grid sizes alongside effective bandwidth estimates compared with a measured Triad reference" width="760"></a>
 </p>
-
-<details>
-<summary>Iteration counts and HIP block shapes</summary>
 
 <p align="center">
 <a href="https://github.com/MAlazmii/cfd-gpu-dissertation/blob/main/figures/mi210-diagnostics.png"><img src="assets/dissertation-mi210-diagnostics.png" alt="Measured solver time by iteration count and relative runtime for nine HIP block shapes with 256 threads per block" width="760"></a>
@@ -34,63 +34,50 @@ The smallest grid took a mean of 184.0 µs per iteration with OpenMP and 91.4 µ
 
 </details>
 
+### Pinned projects
+
+<table width="100%">
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/MAlazmii/cfd-gpu-dissertation"><img src="assets/projects/dissertation-preview.png" alt="HIP speedup on an AMD MI210 falls from 2.01 times to 1.03 times as the grid grows" width="500"></a><br>
+      <strong><a href="https://github.com/MAlazmii/cfd-gpu-dissertation">MSc dissertation</a></strong><br>
+      Comparing HIP and OpenMP offload across seven grids on an MI210.
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/MAlazmii/heat-mpi"><img src="assets/projects/heat-mpi-preview.png" alt="Three solver fields show a hot centre cooling over 2,000 steps on a fixed temperature scale" width="500"></a><br>
+      <strong><a href="https://github.com/MAlazmii/heat-mpi">Heat MPI</a></strong><br>
+      Testing row-decomposed MPI diffusion against complete reference fields.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/MAlazmii/gpu-reduction"><img src="assets/projects/gpu-reduction-preview.png" alt="Five A100 timing repeats for a CUDA sum show how including transfers raises the median from 0.025 to 0.846 milliseconds" width="500"></a><br>
+      <strong><a href="https://github.com/MAlazmii/gpu-reduction">GPU Reduction</a></strong><br>
+      Timing a CUDA sum with and without host–device transfers on an A100.
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/MAlazmii/clustering-study"><img src="assets/projects/clustering-study-preview.png" alt="The same 600 synthetic points coloured by generating group and by k-means++ assignment" width="500"></a><br>
+      <strong><a href="https://github.com/MAlazmii/clustering-study">Clustering Study</a></strong><br>
+      Keeping every seed visible across 225 fits on synthetic data.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/MAlazmii/mpi-sandpile-study"><img src="assets/projects/mpi-sandpile-study-preview.png" alt="Eight-by-eight serial reference sandpile after 256 steps. All 12 recorded MPI grids matched their references cell for cell." width="500"></a><br>
+      <strong><a href="https://github.com/MAlazmii/mpi-sandpile-study">MPI Sandpile Study</a></strong><br>
+      Checking the parallel sandpile cell for cell against a serial reference.
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/MAlazmii/nbody-performance-study"><img src="assets/projects/nbody-performance-study-preview.png" alt="Ten Apple M1 timing samples compare the baseline N-body solver with an implementation that evaluates each pair once" width="500"></a><br>
+      <strong><a href="https://github.com/MAlazmii/nbody-performance-study">N-body Performance Study</a></strong><br>
+      Computing each pair once cut the median from 13.32 s to 0.78 s on an M1.
+    </td>
+  </tr>
+</table>
+
 ## Other projects
 
-### [GPU Reduction](https://github.com/MAlazmii/gpu-reduction)
-
-For an array of 1,048,577 values on an NVIDIA A100, my C++/CUDA reduction took a median of **0.025 ms** with the data already on the GPU and **0.846 ms** including transfers. The chart shows the five repeats for each input size in that experiment.
-
-<p align="center">
-<a href="https://github.com/MAlazmii/gpu-reduction"><img src="assets/gpu-reduction-a100.png" alt="Three array-size panels on a shared logarithmic scale comparing single-thread CPU, resident GPU and transfer-inclusive timings" width="760"></a>
-</p>
-
-### [Heat MPI](https://github.com/MAlazmii/heat-mpi)
-
-Heat MPI solves the same 2D diffusion problem in C and with MPI. The MPI version divides the grid by rows. Its tests compare complete temperature fields against a reference, including cases where the grid does not divide evenly among ranks.
-
-<details>
-<summary>See the initial and final temperature fields</summary>
-
-<p align="center">
-<a href="https://github.com/MAlazmii/heat-mpi"><img src="assets/heat-diffusion.png" alt="Serial solver temperature fields at the start and after 2,000 steps, shown on one scale" width="760"></a>
-</p>
-
-</details>
-
-### [Clustering Study](https://github.com/MAlazmii/clustering-study)
-
-Some k-means runs found poor partitions even on separated synthetic data, despite a median adjusted Rand index of 1.0. I compared three methods across 225 fits and kept the results for every seed so those failures are visible.
-
-<details>
-<summary>See the cluster geometry and full set of scores</summary>
-
-<p align="center">
-<a href="https://github.com/MAlazmii/clustering-study"><img src="assets/clustering-study-geometry.png" alt="Generating groups and k-means++ assignments for three fixed-seed geometries, with matching axes in each column" width="760"></a><br>
-<sub>Fixed seeds. Colours identify groups within each panel.</sub>
-</p>
-<p align="center">
-<a href="https://github.com/MAlazmii/clustering-study"><img src="assets/clustering-study-quality.png" alt="Adjusted Rand and silhouette scores for all 225 fits, including individual fits and medians" width="760"></a><br>
-<sub>The ranges describe the observed fits on generated data.</sub>
-</p>
-
-</details>
-
-### MSc performance case studies
-
-#### [N-body Performance Study](https://github.com/MAlazmii/nbody-performance-study)
-
-<p>I changed the C solver to compute each pair’s interaction once and update both particles. On an Apple M1, the median for 20 steps fell from 13.32 s to 0.78 s with the same input and compiler flags. The saved snapshots matched at 20 and 100 steps.</p>
-<details>
-<summary>View measured timings</summary>
-
-<p align="center">
-<a href="https://github.com/MAlazmii/nbody-performance-study/blob/main/figures/performance.png"><img src="assets/nbody-performance.png" alt="Six historical Cirrus runtimes and all ten fresh timing samples from the N-body solver comparison" width="760"></a><br>
-<sub>The local measurements cover one solver call per process. The historical chart records the reported Cirrus stages.</sub>
-</p>
-
-</details>
-
-#### [OpenMP Adaptive Quadrature](https://github.com/MAlazmii/openmp-adaptive-quadrature)
+### [OpenMP Adaptive Quadrature](https://github.com/MAlazmii/openmp-adaptive-quadrature)
 
 <p>A recursive integration study with OpenMP tasks. On the local rebuild, the median fell from 33.95 s to 9.33 s at one versus four requested threads. The estimate differed from the analytical reference by about 1.27 × 10⁻⁴.</p>
 <details>
@@ -99,19 +86,6 @@ Some k-means runs found poor partitions even on separated synthetic data, despit
 <p align="center">
 <a href="https://github.com/MAlazmii/openmp-adaptive-quadrature/blob/main/figures/thread-scaling.png"><img src="assets/openmp-quadrature-timings.png" alt="Historical GNU and Intel timing series and six fresh recursive solver measurements at one and four requested threads" width="760"></a><br>
 <sub>The historical queue timings have unresolved source provenance. The saved queue prototype returned zero.</sub>
-</p>
-
-</details>
-
-#### [MPI Sandpile Study](https://github.com/MAlazmii/mpi-sandpile-study)
-
-<p>I split a 2D sandpile across MPI ranks and ran it on ARCHER2. A later local rebuild matched an independent serial reference cell for cell in all 12 checks, including runs with eight ranks.</p>
-<details>
-<summary>View measured timings</summary>
-
-<p align="center">
-<a href="https://github.com/MAlazmii/mpi-sandpile-study/blob/main/figures/archer2-timings.png"><img src="assets/mpi-sandpile-archer2.png" alt="Fifteen archived ARCHER2 runtimes for fixed and varying grids and two node placements at 128 ranks" width="760"></a><br>
-<sub>The ARCHER2 timings cover fixed iteration counts. Both node placement runs ended above the stable height.</sub>
 </p>
 
 </details>

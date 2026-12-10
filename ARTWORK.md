@@ -1,5 +1,16 @@
 # Figure sources
 
+## Pinned project previews
+
+The profile gallery follows the six GitHub pins. Each preview links to the corresponding project for its full results and method.
+
+- **MSc dissertation.** OpenMP mean time divided by HIP mean time for each of seven grid sizes. Each mean uses five repeats from the [MI210 timing record](https://github.com/MAlazmii/cfd-gpu-dissertation/blob/04a8716dc8dd45394ffb98a42e1117b8a4fc2e2c/data/mi210-timings.csv).
+- **Heat MPI.** Three snapshots from the serial solver used in the profile animation, at steps 0, 1,000 and 2,000. The temperature scale is fixed across the three panels.
+- **GPU Reduction.** All five repeats per path at 1,048,577 values from the [A100 timing record](https://github.com/MAlazmii/gpu-reduction/blob/main/results/a100-validation.json). The chart shows medians and observed ranges on a logarithmic time axis. The CPU reference uses one thread.
+- **Clustering Study.** The same 600 synthetic points are coloured by generating group and by k-means++ assignment. The gallery uses the first declared overlap and initialization seeds (11 and 101). Fitted colours are matched to the generating groups to make the comparison easier to read. See the [published study record](https://github.com/MAlazmii/clustering-study/tree/main/results/published).
+- **MPI Sandpile.** The shown 8 × 8 reference field is reconstructed from the [published centre-pile case](https://github.com/MAlazmii/mpi-sandpile-study/blob/ad07c0b0d5d921a5a79beae14fab82097f74487b/docs/method.md) after 256 synchronous steps. The 12 cell-for-cell matches refer to the [full recorded MPI comparison](https://github.com/MAlazmii/mpi-sandpile-study/blob/ad07c0b0d5d921a5a79beae14fab82097f74487b/data/local-full-grid.json).
+- **N-body Performance.** The preview plots all ten samples from the [Apple M1 comparison](https://github.com/MAlazmii/nbody-performance-study/blob/c3d0fa069e1d79ed12161b815471c7f555f109e1/data/local-comparison.json) of the supplied and submitted C solvers on the same 4,096-particle input. Each sample measures one solver call for 20 steps.
+
 ## Heat diffusion animation
 
 The profile animation shows **21 snapshots** from the [serial C solver](https://github.com/MAlazmii/heat-mpi/blob/a2b58839f18b5d51d17c27a51d5887f4d7957897/src/heat.c) in Heat MPI. The solver evolves a sine-mode field on a unit square with 63 × 47 interior cells and fixed zero-temperature boundaries. Frames sample every 100 steps from 0 to 2,000 and all use the same dimensionless 0–1 colour scale.
