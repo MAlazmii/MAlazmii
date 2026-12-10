@@ -38,12 +38,12 @@ Replay the [mobile GIF](assets/heat-mpi-diffusion-mobile.gif) or [desktop GIF](a
 
 ## Pinned projects
 
-- **[MSc Dissertation](https://github.com/MAlazmii/cfd-gpu-dissertation)** — HIP and OpenMP offload measured on an AMD MI210.
-- **[Heat MPI](https://github.com/MAlazmii/heat-mpi)** — Serial and parallel C solvers checked against complete reference grids.
-- **[GPU Reduction](https://github.com/MAlazmii/gpu-reduction)** — On an A100, median runtime rose from 0.025 ms to 0.846 ms with host–device transfers included.
-- **[Clustering Study](https://github.com/MAlazmii/clustering-study)** — 225 fits on synthetic data, including 150 partition checks against scikit-learn with identical initial centres.
-- **[MPI Sandpile](https://github.com/MAlazmii/mpi-sandpile-study)** — 12 parallel grids matched an independent serial reference cell for cell.
-- **[N-body Performance](https://github.com/MAlazmii/nbody-performance-study)** — Median runtime for 20 steps fell from 13.32 s to 0.78 s on an Apple M1.
+- **[MSc Dissertation](https://github.com/MAlazmii/cfd-gpu-dissertation)** — HIP and OpenMP offload measured on an AMD MI210 · [Recreate the charts](https://github.com/MAlazmii/cfd-gpu-dissertation#recreate-the-charts)
+- **[Heat MPI](https://github.com/MAlazmii/heat-mpi)** — Serial and parallel C solvers checked against complete reference grids · [Run the C/MPI solver](https://github.com/MAlazmii/heat-mpi#quick-start)
+- **[GPU Reduction](https://github.com/MAlazmii/gpu-reduction)** — On an A100, median runtime rose from 0.025 ms to 0.846 ms with host–device transfers included · [Run the CPU reference](https://github.com/MAlazmii/gpu-reduction#run-the-cpu-reference)
+- **[Clustering Study](https://github.com/MAlazmii/clustering-study)** — 225 fits on synthetic data, including 150 partition checks against scikit-learn with identical initial centres · [Rerun the study](https://github.com/MAlazmii/clustering-study#rerun-the-experiment)
+- **[MPI Sandpile](https://github.com/MAlazmii/mpi-sandpile-study)** — 12 parallel grids matched an independent serial reference cell for cell · [See the grid checks](https://github.com/MAlazmii/mpi-sandpile-study#exact-grid-check-on-a-local-machine)
+- **[N-body Performance](https://github.com/MAlazmii/nbody-performance-study)** — Median runtime for 20 steps fell from 13.32 s to 0.78 s on an Apple M1 · [See the M1 timings](https://github.com/MAlazmii/nbody-performance-study#fresh-local-comparison)
 
 <details>
 <summary>View six project figures</summary>
