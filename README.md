@@ -1,6 +1,10 @@
 # Mohammed Alazmi
 
-I completed an MSc in High Performance Computing at the University of Edinburgh. For my [dissertation](#msc-dissertation), I ported a 2D CFD stencil to HIP and compared it with OpenMP target offload on an AMD MI210.
+**MSc High Performance Computing · University of Edinburgh**
+
+For my dissertation, I ported a 2D CFD stencil to HIP and compared it with OpenMP target offload on an AMD MI210. Across seven grid sizes, the OpenMP-to-HIP runtime ratio narrowed from **2.01× to 1.03×**.
+
+**[Dissertation case study](https://github.com/MAlazmii/cfd-gpu-dissertation)** · [See the measured results](#msc-dissertation) · [Other projects](#other-projects)
 
 <picture>
   <source media="(prefers-reduced-motion: no-preference)" srcset="assets/heat-mpi-diffusion.gif">
@@ -15,7 +19,7 @@ I completed an MSc in High Performance Computing at the University of Edinburgh.
 
 **[HIP and OpenMP on an AMD MI210](https://github.com/MAlazmii/cfd-gpu-dissertation)**
 
-HIP took about half the time per iteration on the smallest grid. At the largest grid the runtimes were close. Across seven grid sizes, the OpenMP-to-HIP runtime ratio narrowed from **2.01× to 1.03×**. The case study includes all 70 recorded timings and explains the traffic model behind the bandwidth estimates.
+The smallest grid took a mean of 184.0 µs per iteration with OpenMP and 91.4 µs with HIP. At the largest, the means were 9,085.2 µs and 8,816.8 µs. The case study includes all 70 timings across seven grid sizes and the model used to estimate effective bandwidth.
 
 <p align="center">
 <a href="https://github.com/MAlazmii/cfd-gpu-dissertation/blob/main/figures/mi210-comparison.png"><img src="assets/dissertation-mi210-comparison.png" alt="Measured MI210 iteration times across seven grid sizes alongside effective bandwidth estimates compared with a measured Triad reference" width="760"></a>
@@ -29,6 +33,8 @@ HIP took about half the time per iteration on the smallest grid. At the largest 
 </p>
 
 </details>
+
+## Other projects
 
 ### [GPU Reduction](https://github.com/MAlazmii/gpu-reduction)
 
@@ -110,6 +116,13 @@ Some k-means runs found poor partitions even on separated synthetic data, despit
 
 </details>
 
+### [Brain signal simulation](https://github.com/MAlazmii/brain-signal-simulation)
+
+A C simulation of how signals move through a network of neurons and nerves, with a serial baseline and an experimental MPI version.
+
+<details>
+<summary>Earlier projects, tools and coursework</summary>
+
 ### Computer vision and robotics
 
 #### [Image filtering and feature matching](https://github.com/MAlazmii/2D-Convolution-SIFT-FeatureMatching)
@@ -142,7 +155,6 @@ Historical notebook output, not a new training run. [Read the experiment's scope
 </details>
 
 - **[Earlier clustering coursework](https://github.com/MAlazmii/Clustering-Algorithms)** — the original learning project, kept separate from the independently implemented Clustering Study above.
-- **[Brain signal simulation](https://github.com/MAlazmii/brain-signal-simulation)** — a C serial baseline and experimental MPI work for signal propagation through neuron-and-nerve graphs.
 - **[Sales prediction prototype](https://github.com/MAlazmii/Walmart-Sales-prediction-project)** — a Flask interface connecting model inference to CSV-backed inventory charts.
 - **[Geometric GUI](https://github.com/MAlazmii/GUI-Application)** — a small C# application for drawing lines and finding their intersections.
 
@@ -169,6 +181,8 @@ Historical notebook output, not a new training run. [Read the experiment's scope
 Coursework and smaller exercises are grouped by language, with original source credits and setup notes in each collection.
 
 [Java](https://github.com/MAlazmii/java-programming) · [C](https://github.com/MAlazmii/c-programming) · [Haskell](https://github.com/MAlazmii/haskell-programming) · [Web fundamentals](https://github.com/MAlazmii/web-fundamentals) · [Swift examples](https://github.com/MAlazmii/swift_laps)
+
+</details>
 
 ---
 
