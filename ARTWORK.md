@@ -4,7 +4,7 @@
 
 The profile gallery follows the six GitHub pins. Each preview links to the corresponding project for its full results and method.
 
-On narrow screens the gallery wraps to one figure per row and loads versions with larger labels. The phone versions use the same saved experiments or solver outputs as the wide figures. Both MI210 plots use the actual grid side lengths on the horizontal axis. The Heat MPI phone animation uses the same 21 snapshots and playback times as the wide animation.
+On narrow screens the gallery wraps to one figure per row and loads versions with larger labels. The phone versions use the same saved experiments or solver outputs as the wide figures. Both MI210 plots use the actual grid side lengths on the horizontal axis.
 
 - **MSc dissertation.** OpenMP mean time divided by HIP mean time for each of seven grid sizes. Each mean uses five repeats from the [MI210 timing record](https://github.com/MAlazmii/cfd-gpu-dissertation/blob/04a8716dc8dd45394ffb98a42e1117b8a4fc2e2c/data/mi210-timings.csv).
 - **Heat MPI.** Three snapshots from the serial solver used in the profile animation, at steps 0, 1,000 and 2,000. The temperature scale is fixed across the three panels.
@@ -15,9 +15,9 @@ On narrow screens the gallery wraps to one figure per row and loads versions wit
 
 ## Heat diffusion animation
 
-The profile animation shows **21 snapshots** from the [serial C solver](https://github.com/MAlazmii/heat-mpi/blob/a2b58839f18b5d51d17c27a51d5887f4d7957897/src/heat.c) in Heat MPI. The solver evolves a sine-mode field on a unit square with 63 × 47 interior cells and fixed zero-temperature boundaries. Frames sample every 100 steps from 0 to 2,000 and all use the same dimensionless 0–1 colour scale.
+The profile animation shows **41 snapshots** from the [serial C solver](https://github.com/MAlazmii/heat-mpi/blob/a2b58839f18b5d51d17c27a51d5887f4d7957897/src/heat.c) in Heat MPI. The solver evolves a sine-mode field on a unit square with 63 × 47 interior cells and fixed zero-temperature boundaries. Frames sample every 50 steps from 0 to 2,000. The field colours and peak-temperature trace use the same dimensionless 0–1 scale.
 
-`assets/heat-mpi-diffusion.gif` plays once for 3.34 seconds. `assets/heat-mpi-diffusion-still.png` shows the first and final computed fields for readers who prefer reduced motion. Playback time is separate from solver time.
+The desktop and mobile GIFs loop every 4.70 seconds and pause on the final frame. The still images compare computed fields for readers who prefer reduced motion. Playback time is separate from solver time.
 
 To recreate the figures from a local Heat MPI clone, install its optional plotting dependencies and run [the renderer](tools/render_heat_animation.py) from this repository. The renderer builds the pinned serial source in a temporary directory and writes the new figures and provenance to the output directory.
 

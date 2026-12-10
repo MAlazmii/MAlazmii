@@ -19,15 +19,19 @@ from PIL import Image, ImageDraw, ImageFont
 
 REVISION = "a2b58839f18b5d51d17c27a51d5887f4d7957897"
 NX, NY = 63, 47
-WIDTH, HEIGHT = 1080, 320
-STEPS = tuple(range(0, 2001, 100))
-DELAYS_MS = (260,) + (140,) * (len(STEPS) - 2) + (420,)
-PAPER = (250, 248, 243)
-INK = (27, 29, 32)
-MUTED = (83, 82, 80)
-RULE = (220, 215, 206)
+WIDTH, HEIGHT = 1000, 400
+PHONE_WIDTH, PHONE_HEIGHT = 640, 430
+STEPS = tuple(range(0, 2001, 50))
+DELAYS_MS = (380,) + (80,) * (len(STEPS) - 2) + (1200,)
+PAPER = (248, 248, 245)
+INK = (25, 34, 38)
+MUTED = (73, 82, 84)
+RULE = (216, 221, 219)
+TRACE = (19, 110, 105)
+TRACE_FAINT = (159, 193, 190)
 FILES = (
     "heat-diffusion.gif",
+    "heat-diffusion-mobile.gif",
     "heat-diffusion-still.png",
     "heat-diffusion-preview.png",
     "heat-diffusion-provenance.json",
@@ -89,60 +93,96 @@ def plot_field(field, cmap, edge):
     )
 
 
-def create_header(cmap):
-    image = Image.new("RGB", (WIDTH, HEIGHT), PAPER)
+def color_scale(image, cmap, x, y, width):
     draw = ImageDraw.Draw(image)
-    title = font("DejaVuSans-Bold", 47)
-    text = font("DejaVuSans", 22)
-    small = font("DejaVuSans", 18)
-    draw.text((38, 34), "Heat diffusion", font=title, fill=INK)
-    draw.text((40, 96), "63 × 47 interior cells on a unit square", font=text, fill=MUTED)
-    draw.text((40, 128), "Fixed zero-temperature boundaries", font=text, fill=MUTED)
-    draw.text((40, 236), "Temperature (dimensionless)", font=small, fill=MUTED)
-    ramp = np.linspace(0, 1, 322, endpoint=True)[None, :]
+    label = font("DejaVuSans", 20)
+    ramp = np.linspace(0, 1, width, endpoint=True)[None, :]
     colors = Image.fromarray(cmap(ramp, bytes=True)).convert("RGB")
-    image.paste(colors.resize((322, 12), Image.Resampling.NEAREST), (40, 270))
-    for label, x, anchor in (("0", 40, "lt"), ("0.5", 201, "mt"), ("1", 362, "rt")):
-        draw.text((x, 288), label, font=small, fill=INK, anchor=anchor)
-    draw.line((494, 31, 494, 288), fill=RULE, width=2)
-    return image
+    image.paste(colors.resize((width, 10), Image.Resampling.NEAREST), (x, y))
+    draw.text((x, y + 16), "0", font=label, fill=MUTED, anchor="lt")
+    draw.text((x + width, y + 16), "1", font=label, fill=MUTED, anchor="rt")
 
 
 def gif_palette(cmap):
     # Use a single palette for animation frames so the color scale is stable.
     colors = cmap(np.linspace(0, 1, 192), bytes=True)[:, :3].tolist()
-    colors += [list(rgb) for rgb in (PAPER, INK, MUTED, RULE)]
-    colors += [[gray] * 3 for gray in np.linspace(27, 250, 60, dtype=int).tolist()]
+    colors += [list(rgb) for rgb in (PAPER, INK, MUTED, RULE, TRACE, TRACE_FAINT)]
+    colors += [[gray] * 3 for gray in np.linspace(25, 248, 58, dtype=int).tolist()]
     palette = Image.new("P", (1, 1))
     palette.putpalette([channel for rgb in colors for channel in rgb])
     return palette
 
 
-def motion_frame(header, field, snapshot, cmap):
-    image = header.copy()
+def motion_frame(field, peaks, index, cmap, *, mobile):
+    width, height = (PHONE_WIDTH, PHONE_HEIGHT) if mobile else (WIDTH, HEIGHT)
+    image = Image.new("RGB", (width, height), PAPER)
     draw = ImageDraw.Draw(image)
-    step = font("DejaVuSansMono-Bold", 35)
-    label = font("DejaVuSans", 18)
-    draw.text((40, 173), f"Step {snapshot['step']:,} / 2,000", font=step, fill=INK)
-    image.paste(plot_field(field, cmap, 263), (546, 29))
-    draw.text((845, 42), "Serial C solver", font=label, fill=MUTED)
-    draw.text((845, 72), "Sine-mode start", font=label, fill=MUTED)
-    draw.text((845, 226), "Peak temperature", font=label, fill=MUTED)
-    draw.text(
-        (845, 253), f"{snapshot['maximum']:.3f}",
-        font=font("DejaVuSansMono-Bold", 30), fill=INK,
-    )
+    margin, top, edge = (26, 112, 246) if mobile else (30, 82, 246)
+    readout_x = 304 if mobile else 322
+    title = font("DejaVuSans-Bold", 38)
+    label = font("DejaVuSans", 24)
+    small = font("DejaVuSans", 20)
+    large_number = font("DejaVuSansMono-Bold", 45)
+
+    draw.text((margin, 17), "Heat diffusion", font=title, fill=INK)
+    context = (margin, 67) if mobile else (width - margin, 30)
+    draw.text(context, "Serial C solver · 63 × 47 grid", font=label, fill=MUTED,
+              anchor="lt" if mobile else "rt")
+    image.paste(plot_field(field, cmap, edge), (margin, top))
+    color_scale(image, cmap, margin, top + edge + 16, edge)
+
+    draw.text((readout_x, top), "Peak temperature", font=label, fill=MUTED, anchor="lt")
+    draw.text((readout_x, top + 34), f"{peaks[index]:.3f}", font=large_number, fill=INK, anchor="lt")
+    draw.text((readout_x, top + 93), f"Step {STEPS[index]:,} / 2,000", font=label, fill=MUTED, anchor="lt")
+
+    # The curve and marker share the field's fixed scale, including at step zero.
+    x_start, x_end = readout_x + 26, width - margin - 6
+    y_start, y_end = top + 145, top + 234
+    for value, y in ((1, y_start), (0, y_end)):
+        draw.line((x_start, y, x_end, y), fill=RULE, width=2)
+        draw.text((readout_x, y), str(value), font=small, fill=MUTED, anchor="lm")
+    curve = [
+        (round(x_start + (x_end - x_start) * step / STEPS[-1]),
+         round(y_end - (y_end - y_start) * peak))
+        for step, peak in zip(STEPS, peaks)
+    ]
+    draw.line(curve, fill=TRACE_FAINT, width=3)
+    draw.line(curve[:index + 1], fill=TRACE, width=3)
+    x, y = curve[index]
+    draw.ellipse((x - 6, y - 6, x + 6, y + 6), fill=TRACE)
+    draw.text((x_start, y_end + 12), "0", font=small, fill=MUTED, anchor="lt")
+    draw.text((x_end, y_end + 12), "2,000 steps", font=small, fill=MUTED, anchor="rt")
     return image
 
 
-def still_frame(header, first, last, cmap):
-    image = header.copy()
-    labels = ImageDraw.Draw(image)
-    labels.text((40, 177), "Serial solver output", font=font("DejaVuSans-Bold", 26), fill=INK)
-    for x, field, title in ((532, first, "Step 0"), (807, last, "Step 2,000")):
-        image.paste(plot_field(field, cmap, 224), (x, 29))
-        labels.text((x, 267), title, font=font("DejaVuSansMono-Bold", 22), fill=INK)
+def still_frame(first, last, cmap):
+    image = Image.new("RGB", (WIDTH, HEIGHT), PAPER)
+    draw = ImageDraw.Draw(image)
+    title = font("DejaVuSans-Bold", 38)
+    label = font("DejaVuSans", 24)
+    draw.text((30, 17), "Heat diffusion", font=title, fill=INK)
+    draw.text((WIDTH - 30, 30), "Serial C solver · 63 × 47 grid", font=label, fill=MUTED, anchor="rt")
+    for x, field, step in ((186, first, "Step 0"), (562, last, "Step 2,000")):
+        image.paste(plot_field(field, cmap, 246), (x, 82))
+        draw.text((x + 123, 340), step, font=label, fill=INK, anchor="mt")
+    color_scale(image, cmap, 30, 344, 126)
     return image
+
+
+def save_animation(path, frames, palette):
+    indexed = [im.quantize(palette=palette, dither=Image.Dither.NONE) for im in frames]
+    with path.open("xb") as output:
+        indexed[0].save(
+            output, "GIF", save_all=True, append_images=indexed[1:],
+            duration=DELAYS_MS, loop=0, optimize=False, disposal=1,
+        )
+    with Image.open(path) as animation:
+        delays = []
+        for index in range(animation.n_frames):
+            animation.seek(index)
+            delays.append(animation.info["duration"])
+        if delays != list(DELAYS_MS) or animation.info.get("loop") != 0:
+            raise ValueError(f"Saved GIF does not match the expected playback: {path.name}")
 
 
 def generate(source_repo, output_dir, compiler):
@@ -166,34 +206,24 @@ def generate(source_repo, output_dir, compiler):
         raise ValueError("Peak temperature did not decrease between snapshots")
 
     cmap = matplotlib.colormaps["inferno"]
-    header = create_header(cmap)
-    base_frames = [motion_frame(header, pixels, meta, cmap) for pixels, meta in frames]
     palette = gif_palette(cmap)
-    indexed = [im.quantize(palette=palette, dither=Image.Dither.NONE) for im in base_frames]
-    with paths["heat-diffusion.gif"].open("xb") as output:
-        # Omitting the loop extension requests one playback with a final still.
-        indexed[0].save(
-            output, "GIF", save_all=True, append_images=indexed[1:],
-            duration=DELAYS_MS, optimize=False, disposal=1,
-        )
+    base_frames = [motion_frame(field, peaks, i, cmap, mobile=False)
+                   for i, (field, _) in enumerate(frames)]
+    phone_frames = [motion_frame(field, peaks, i, cmap, mobile=True)
+                    for i, (field, _) in enumerate(frames)]
+    save_animation(paths["heat-diffusion.gif"], base_frames, palette)
+    save_animation(paths["heat-diffusion-mobile.gif"], phone_frames, palette)
 
-    still = still_frame(header, frames[0][0], frames[-1][0], cmap)
+    still = still_frame(frames[0][0], frames[-1][0], cmap)
     with paths["heat-diffusion-still.png"].open("xb") as output:
         still.save(output, "PNG", optimize=True)
 
     sheet = Image.new("RGB", (WIDTH, 3 * HEIGHT + 16), RULE)
-    for row, frame in enumerate((base_frames[0], base_frames[10], base_frames[-1])):
+    for row, frame in enumerate((base_frames[0], base_frames[len(frames) // 2], base_frames[-1])):
         sheet.paste(frame, (0, row * (HEIGHT + 8)))
     with paths["heat-diffusion-preview.png"].open("xb") as output:
         sheet.save(output, "PNG", optimize=True)
 
-    with Image.open(paths["heat-diffusion.gif"]) as animation:
-        delays = []
-        for index in range(animation.n_frames):
-            animation.seek(index)
-            delays.append(animation.info["duration"])
-        if delays != list(DELAYS_MS) or "loop" in animation.info:
-            raise ValueError("Saved GIF does not match the expected playback")
     metadata = {
         "source_repository": "https://github.com/MAlazmii/heat-mpi",
         "source_commit": REVISION,
@@ -208,8 +238,8 @@ def generate(source_repo, output_dir, compiler):
         "conditions": "63 × 47 interior cells on a unit square, sine-mode start, fixed zero-temperature boundaries",
         "rendering": "fixed dimensionless 0 to 1 inferno scale; no normalization per frame or temporal interpolation",
         "frames": [meta for _, meta in frames],
-        "gif_single_play": True,
-        "gif_duration_ms": sum(delays),
+        "gif_single_play": False,
+        "gif_duration_ms": sum(DELAYS_MS),
         "sha256": {
             name: sha256(paths[name].read_bytes()) for name in FILES[:-1]
         },
@@ -217,7 +247,7 @@ def generate(source_repo, output_dir, compiler):
     with paths["heat-diffusion-provenance.json"].open("x", encoding="utf-8") as output:
         json.dump(metadata, output, indent=2, ensure_ascii=False)
         output.write("\n")
-    print(f"{len(frames)} serial solver snapshots, {sum(delays) / 1000:.2f}s, {len(indexed)} verified GIF frames")
+    print(f"{len(frames)} serial solver snapshots per GIF, {sum(DELAYS_MS) / 1000:.2f}s per loop")
 
 
 def main():

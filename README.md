@@ -23,27 +23,32 @@ I ported a 2D CFD stencil to HIP and compared it with OpenMP offload on an AMD M
 
 ## [Heat MPI](https://github.com/MAlazmii/heat-mpi)
 
-The serial solver’s temperature field over 2,000 steps on a 63 × 47 grid.
+Watch the warm centre cool over 2,000 steps on a 63 × 47 grid. The moving marker tracks the peak temperature on the same fixed scale as the field.
 
 <picture>
   <source media="(max-width: 767px) and (prefers-reduced-motion: no-preference)" srcset="assets/heat-mpi-diffusion-mobile.gif">
   <source media="(prefers-reduced-motion: no-preference)" srcset="assets/heat-mpi-diffusion.gif">
   <source media="(max-width: 767px)" srcset="assets/projects/heat-mpi-mobile.png">
-  <img src="assets/heat-mpi-diffusion-still.png" alt="Heat MPI serial solver output on a 63 by 47 grid, showing the warm centre cooling over 2,000 steps on a fixed temperature scale" width="650">
+  <img src="assets/heat-mpi-diffusion-still.png" alt="Heat MPI serial solver output on a 63 by 47 grid. The warm centre cools over 2,000 steps, with the peak temperature tracked on a fixed 0 to 1 scale." width="650">
 </picture>
 
-Replay the [mobile GIF](assets/heat-mpi-diffusion-mobile.gif) or [desktop GIF](assets/heat-mpi-diffusion.gif).
+[Compare the first and last frames](assets/heat-mpi-diffusion-still.png) · [Mobile animation](assets/heat-mpi-diffusion-mobile.gif) · [Desktop animation](assets/heat-mpi-diffusion.gif)
 
 <a name="selected-projects"></a>
 
 ## Pinned projects
 
-- **[MSc Dissertation](https://github.com/MAlazmii/cfd-gpu-dissertation)** — HIP and OpenMP offload measured on an AMD MI210 · [Recreate the charts](https://github.com/MAlazmii/cfd-gpu-dissertation#recreate-the-charts)
-- **[Heat MPI](https://github.com/MAlazmii/heat-mpi)** — Serial and parallel C solvers checked against complete reference grids · [Run the C/MPI solver](https://github.com/MAlazmii/heat-mpi#quick-start)
-- **[GPU Reduction](https://github.com/MAlazmii/gpu-reduction)** — On an A100, median runtime rose from 0.025 ms to 0.846 ms with host–device transfers included · [Run the CPU reference](https://github.com/MAlazmii/gpu-reduction#run-the-cpu-reference)
-- **[Clustering Study](https://github.com/MAlazmii/clustering-study)** — 225 fits on synthetic data, including 150 partition checks against scikit-learn with identical initial centres · [Rerun the study](https://github.com/MAlazmii/clustering-study#rerun-the-experiment)
-- **[MPI Sandpile](https://github.com/MAlazmii/mpi-sandpile-study)** — 12 parallel grids matched an independent serial reference cell for cell · [See the grid checks](https://github.com/MAlazmii/mpi-sandpile-study#exact-grid-check-on-a-local-machine)
-- **[N-body Performance](https://github.com/MAlazmii/nbody-performance-study)** — Median runtime for 20 steps fell from 13.32 s to 0.78 s on an Apple M1 · [See the M1 timings](https://github.com/MAlazmii/nbody-performance-study#fresh-local-comparison)
+**[MSc Dissertation](https://github.com/MAlazmii/cfd-gpu-dissertation)**<br>HIP and OpenMP offload measured on an AMD MI210 · [Recreate the charts](https://github.com/MAlazmii/cfd-gpu-dissertation#recreate-the-charts)
+
+**[Heat MPI](https://github.com/MAlazmii/heat-mpi)**<br>Serial and parallel C solvers checked against complete reference grids · [Run the C/MPI solver](https://github.com/MAlazmii/heat-mpi#quick-start)
+
+**[GPU Reduction](https://github.com/MAlazmii/gpu-reduction)**<br>On an A100, median runtime rose from 0.025 ms to 0.846 ms with host–device transfers included · [Run the CPU reference](https://github.com/MAlazmii/gpu-reduction#run-the-cpu-reference)
+
+**[Clustering Study](https://github.com/MAlazmii/clustering-study)**<br>225 fits on synthetic data, including 150 partition checks against scikit-learn with identical initial centres · [Rerun the study](https://github.com/MAlazmii/clustering-study#rerun-the-experiment)
+
+**[MPI Sandpile](https://github.com/MAlazmii/mpi-sandpile-study)**<br>12 parallel grids matched an independent serial reference cell for cell · [See the grid checks](https://github.com/MAlazmii/mpi-sandpile-study#exact-grid-check-on-a-local-machine)
+
+**[N-body Performance](https://github.com/MAlazmii/nbody-performance-study)**<br>Median runtime for 20 steps fell from 13.32 s to 0.78 s on an Apple M1 · [See the M1 timings](https://github.com/MAlazmii/nbody-performance-study#fresh-local-comparison)
 
 <details>
 <summary>View six project figures</summary>
