@@ -7,7 +7,9 @@ For my dissertation, I ported a 2D CFD stencil to HIP and compared it with OpenM
 **[Dissertation case study](https://github.com/MAlazmii/cfd-gpu-dissertation)** · [See the measured results](#msc-dissertation) · [Pinned projects](#pinned-projects)
 
 <picture>
+  <source media="(max-width: 767px) and (prefers-reduced-motion: no-preference)" srcset="assets/heat-mpi-diffusion-mobile.gif">
   <source media="(prefers-reduced-motion: no-preference)" srcset="assets/heat-mpi-diffusion.gif">
+  <source media="(max-width: 767px)" srcset="assets/projects/heat-mpi-mobile.png">
   <img src="assets/heat-mpi-diffusion-still.png" alt="Heat MPI serial solver output on a 63 by 47 grid, showing the warm centre cooling over 2,000 steps on a fixed temperature scale" width="760">
 </picture>
 
@@ -36,44 +38,52 @@ At the smallest grid, OpenMP averaged 184.0 µs per iteration and HIP averaged 9
 
 ### Pinned projects
 
-<table width="100%">
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/MAlazmii/cfd-gpu-dissertation"><img src="assets/projects/dissertation-preview.png" alt="HIP speedup on an AMD MI210 falls from 2.01 times to 1.03 times as the grid grows" width="500"></a><br>
-      <strong><a href="https://github.com/MAlazmii/cfd-gpu-dissertation">MSc dissertation</a></strong><br>
-      Comparing HIP and OpenMP offload across seven grids on an MI210.
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/MAlazmii/heat-mpi"><img src="assets/projects/heat-mpi-preview.png" alt="Three solver fields show a hot centre cooling over 2,000 steps on a fixed temperature scale" width="500"></a><br>
-      <strong><a href="https://github.com/MAlazmii/heat-mpi">Heat MPI</a></strong><br>
-      Testing row-decomposed MPI diffusion against complete reference fields.
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/MAlazmii/gpu-reduction"><img src="assets/projects/gpu-reduction-preview.png" alt="Five A100 timing repeats for a CUDA sum show how including transfers raises the median from 0.025 to 0.846 milliseconds" width="500"></a><br>
-      <strong><a href="https://github.com/MAlazmii/gpu-reduction">GPU Reduction</a></strong><br>
-      Timing a CUDA sum with and without host–device transfers on an A100.
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/MAlazmii/clustering-study"><img src="assets/projects/clustering-study-preview.png" alt="The same 600 synthetic points coloured by generating group and by k-means++ assignment" width="500"></a><br>
-      <strong><a href="https://github.com/MAlazmii/clustering-study">Clustering Study</a></strong><br>
-      Keeping every seed visible across 225 fits on synthetic data.
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/MAlazmii/mpi-sandpile-study"><img src="assets/projects/mpi-sandpile-study-preview.png" alt="Eight-by-eight serial reference sandpile after 256 steps. All 12 recorded MPI grids matched their references cell for cell." width="500"></a><br>
-      <strong><a href="https://github.com/MAlazmii/mpi-sandpile-study">MPI Sandpile Study</a></strong><br>
-      Checking the parallel sandpile cell for cell against a serial reference.
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/MAlazmii/nbody-performance-study"><img src="assets/projects/nbody-performance-study-preview.png" alt="Ten Apple M1 timing samples compare the baseline N-body solver with an implementation that evaluates each pair once" width="500"></a><br>
-      <strong><a href="https://github.com/MAlazmii/nbody-performance-study">N-body Performance Study</a></strong><br>
-      Computing each pair once cut the median from 13.32 s to 0.78 s on an M1.
-    </td>
-  </tr>
-</table>
+[MSc dissertation](https://github.com/MAlazmii/cfd-gpu-dissertation) · [Heat MPI](https://github.com/MAlazmii/heat-mpi) · [GPU Reduction](https://github.com/MAlazmii/gpu-reduction) · [Clustering Study](https://github.com/MAlazmii/clustering-study) · [MPI Sandpile](https://github.com/MAlazmii/mpi-sandpile-study) · [N-body Study](https://github.com/MAlazmii/nbody-performance-study)
+
+<p align="center">
+<a href="https://github.com/MAlazmii/cfd-gpu-dissertation">
+<picture>
+  <source media="(max-width: 767px)" srcset="assets/projects/dissertation-mobile.png">
+  <img src="assets/projects/dissertation-preview.png" alt="AMD MI210 results: HIP speedup narrows from 2.01 times to 1.03 times as the grid grows." width="342">
+</picture>
+</a>
+<a href="https://github.com/MAlazmii/heat-mpi">
+<picture>
+  <source media="(max-width: 767px)" srcset="assets/projects/heat-mpi-mobile.png">
+  <img src="assets/projects/heat-mpi-preview.png" alt="The same 63 by 47 serial heat field at steps 0, 1,000 and 2,000 on one temperature scale." width="342">
+</picture>
+</a>
+</p>
+
+<p align="center">
+<a href="https://github.com/MAlazmii/gpu-reduction">
+<picture>
+  <source media="(max-width: 767px)" srcset="assets/projects/gpu-reduction-mobile.png">
+  <img src="assets/projects/gpu-reduction-preview.png" alt="A100 reduction for 1,048,577 values: median 0.025 ms for resident input and 0.846 ms with transfers." width="342">
+</picture>
+</a>
+<a href="https://github.com/MAlazmii/clustering-study">
+<picture>
+  <source media="(max-width: 767px)" srcset="assets/projects/clustering-study-mobile.png">
+  <img src="assets/projects/clustering-study-preview.png" alt="Generating groups and k-means++ assignments for the same 600 synthetic points, with adjusted Rand index 0.714." width="342">
+</picture>
+</a>
+</p>
+
+<p align="center">
+<a href="https://github.com/MAlazmii/mpi-sandpile-study">
+<picture>
+  <source media="(max-width: 767px)" srcset="assets/projects/mpi-sandpile-study-mobile.png">
+  <img src="assets/projects/mpi-sandpile-study-preview.png" alt="Serial reference field for the 8 by 8 centre pile. All 12 recorded MPI cases match their reference grids." width="342">
+</picture>
+</a>
+<a href="https://github.com/MAlazmii/nbody-performance-study">
+<picture>
+  <source media="(max-width: 767px)" srcset="assets/projects/nbody-performance-study-mobile.png">
+  <img src="assets/projects/nbody-performance-study-preview.png" alt="All ten Apple M1 N-body samples, with medians of 13.32 seconds for the supplied solver and 0.78 for the submitted solver." width="342">
+</picture>
+</a>
+</p>
 
 ## Other projects
 

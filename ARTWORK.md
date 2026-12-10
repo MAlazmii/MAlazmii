@@ -4,6 +4,8 @@
 
 The profile gallery follows the six GitHub pins. Each preview links to the corresponding project for its full results and method.
 
+On narrow screens the gallery wraps to one figure per row and loads versions with larger labels. The phone versions use the same saved experiments or solver outputs as the wide figures. The MI210 phone plot uses a numeric grid-side axis. The Heat MPI phone animation uses the same 21 snapshots and playback times as the wide animation.
+
 - **MSc dissertation.** OpenMP mean time divided by HIP mean time for each of seven grid sizes. Each mean uses five repeats from the [MI210 timing record](https://github.com/MAlazmii/cfd-gpu-dissertation/blob/04a8716dc8dd45394ffb98a42e1117b8a4fc2e2c/data/mi210-timings.csv).
 - **Heat MPI.** Three snapshots from the serial solver used in the profile animation, at steps 0, 1,000 and 2,000. The temperature scale is fixed across the three panels.
 - **GPU Reduction.** All five repeats per path at 1,048,577 values from the [A100 timing record](https://github.com/MAlazmii/gpu-reduction/blob/main/results/a100-validation.json). The chart shows medians and observed ranges on a logarithmic time axis. The CPU reference uses one thread.
