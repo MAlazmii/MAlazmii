@@ -2,12 +2,10 @@
 
 ## Pinned project previews
 
-The profile gallery follows the six GitHub pins. Each preview links to the corresponding project for its full results and method.
-
-On narrow screens the gallery wraps to one figure per row and loads versions with larger labels. The phone versions use the same saved experiments or solver outputs as the wide figures. Both MI210 plots use the actual grid side lengths on the horizontal axis. The Heat MPI phone animation uses the same 21 snapshots and playback times as the wide animation.
+Each profile figure is served from the pinned repository it links to. The figures wrap to one per row on narrow screens. Run the figure command in each project’s README to recreate its image from the published measurements or solver.
 
 - **MSc dissertation.** OpenMP mean time divided by HIP mean time for each of seven grid sizes. Each mean uses five repeats from the [MI210 timing record](https://github.com/MAlazmii/cfd-gpu-dissertation/blob/04a8716dc8dd45394ffb98a42e1117b8a4fc2e2c/data/mi210-timings.csv).
-- **Heat MPI.** Three snapshots from the serial solver used in the profile animation, at steps 0, 1,000 and 2,000. The temperature scale is fixed across the three panels.
+- **Heat MPI.** Serial solver snapshots from the same run used for the profile animation, on one fixed temperature scale.
 - **GPU Reduction.** All five repeats per path at 1,048,577 values from the [A100 timing record](https://github.com/MAlazmii/gpu-reduction/blob/main/results/a100-validation.json). The chart shows medians and observed ranges on a logarithmic time axis. The CPU reference uses one thread.
 - **Clustering Study.** The same 600 synthetic points are coloured by generating group and by k-means++ assignment. The gallery uses the first declared overlap and initialization seeds (11 and 101). Fitted colours are matched to the generating groups to make the comparison easier to read. See the [published study record](https://github.com/MAlazmii/clustering-study/tree/main/results/published).
 - **MPI Sandpile.** The shown 8 × 8 reference field is reconstructed from the [published centre-pile case](https://github.com/MAlazmii/mpi-sandpile-study/blob/ad07c0b0d5d921a5a79beae14fab82097f74487b/docs/method.md) after 256 synchronous steps. The 12 cell-for-cell matches refer to the [full recorded MPI comparison](https://github.com/MAlazmii/mpi-sandpile-study/blob/ad07c0b0d5d921a5a79beae14fab82097f74487b/data/local-full-grid.json).
