@@ -4,7 +4,7 @@
 
 For my dissertation, I ported a 2D CFD stencil to HIP and compared it with OpenMP target offload on an AMD MI210. Across seven grid sizes, the OpenMP-to-HIP runtime ratio narrowed from **2.01× to 1.03×**.
 
-**[Dissertation case study](https://github.com/MAlazmii/cfd-gpu-dissertation)** · [See the measured results](#msc-dissertation) · [Pinned projects](#pinned-projects)
+**[Dissertation case study](https://github.com/MAlazmii/cfd-gpu-dissertation)** · [70 MI210 timings (CSV)](https://github.com/MAlazmii/cfd-gpu-dissertation/blob/main/data/mi210-timings.csv) · [Pinned projects](#pinned-projects)
 
 <picture>
   <source media="(max-width: 767px) and (prefers-reduced-motion: no-preference)" srcset="assets/heat-mpi-diffusion-mobile.gif">
@@ -13,7 +13,7 @@ For my dissertation, I ported a 2D CFD stencil to HIP and compared it with OpenM
   <img src="assets/heat-mpi-diffusion-still.png" alt="Heat MPI serial solver output on a 63 by 47 grid, showing the warm centre cooling over 2,000 steps on a fixed temperature scale" width="760">
 </picture>
 
-[Heat MPI](https://github.com/MAlazmii/heat-mpi) · 2,000 serial solver steps with fixed zero-temperature boundaries · [Open GIF](assets/heat-mpi-diffusion.gif)
+[Heat MPI](https://github.com/MAlazmii/heat-mpi) · 2,000 serial solver steps with fixed zero-temperature boundaries · Replay [mobile](assets/heat-mpi-diffusion-mobile.gif) or [desktop](assets/heat-mpi-diffusion.gif)
 
 ## Selected projects
 
