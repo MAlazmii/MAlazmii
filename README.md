@@ -142,7 +142,7 @@ Historical notebook output, not a new training run. [Read the experiment's scope
 </details>
 
 - **[Earlier clustering coursework](https://github.com/MAlazmii/Clustering-Algorithms)** — the original learning project, kept separate from the independently implemented Clustering Study above.
-- **[Brain signal simulation](https://github.com/MAlazmii/brain_pdp)** — a C serial baseline and experimental MPI work for signal propagation through neuron-and-nerve graphs.
+- **[Brain signal simulation](https://github.com/MAlazmii/brain-signal-simulation)** — a C serial baseline and experimental MPI work for signal propagation through neuron-and-nerve graphs.
 - **[Sales prediction prototype](https://github.com/MAlazmii/Walmart-Sales-prediction-project)** — a Flask interface connecting model inference to CSV-backed inventory charts.
 - **[Geometric GUI](https://github.com/MAlazmii/GUI-Application)** — a small C# application for drawing lines and finding their intersections.
 
