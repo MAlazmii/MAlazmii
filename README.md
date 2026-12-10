@@ -41,18 +41,48 @@ At the smallest grid, OpenMP averaged 184.0 µs per iteration and HIP averaged 9
 [MSc dissertation](https://github.com/MAlazmii/cfd-gpu-dissertation) · [Heat MPI](https://github.com/MAlazmii/heat-mpi) · [GPU Reduction](https://github.com/MAlazmii/gpu-reduction) · [Clustering Study](https://github.com/MAlazmii/clustering-study) · [MPI Sandpile](https://github.com/MAlazmii/mpi-sandpile-study) · [N-body Study](https://github.com/MAlazmii/nbody-performance-study)
 
 <p align="center">
-<a href="https://github.com/MAlazmii/cfd-gpu-dissertation"><img src="https://raw.githubusercontent.com/MAlazmii/cfd-gpu-dissertation/e6eb95c44dc44323b1c0b176a47afd62085c82d1/figures/mi210-readme.png" width="342" alt="Across seven grid sizes on the AMD MI210, the ratio of mean OpenMP time to mean HIP time falls from 2.01 at the smallest to 1.03 at the largest."></a>
-<a href="https://github.com/MAlazmii/heat-mpi"><img src="https://raw.githubusercontent.com/MAlazmii/heat-mpi/d53a849d41be40df3d1f0764577c11ac615cba38/docs/images/heat-readme.png" width="342" alt="The 63 by 47 interior grid at step 0 and step 2,000. Both snapshots use the same temperature scale, so the darker centre shows cooling."></a>
+<a href="https://github.com/MAlazmii/cfd-gpu-dissertation">
+<picture>
+  <source media="(max-width: 767px)" srcset="assets/projects/dissertation-mobile.png">
+  <img src="assets/projects/dissertation-preview.png" alt="AMD MI210 results: HIP speedup narrows from 2.01 times to 1.03 times as the grid grows." width="342">
+</picture>
+</a>
+<a href="https://github.com/MAlazmii/heat-mpi">
+<picture>
+  <source media="(max-width: 767px)" srcset="assets/projects/heat-mpi-mobile.png">
+  <img src="assets/projects/heat-mpi-preview.png" alt="The same 63 by 47 serial heat field at steps 0, 1,000 and 2,000 on one temperature scale." width="342">
+</picture>
+</a>
 </p>
 
 <p align="center">
-<a href="https://github.com/MAlazmii/gpu-reduction"><img src="https://raw.githubusercontent.com/MAlazmii/gpu-reduction/2d6c18b194e3c91965cf21d85ba5293f77ff3c2c/docs/images/a100-readme.png" width="342" alt="A100 dot plot on a logarithmic time axis. Median times for 1,048,577 values were 0.025 ms for resident data, 0.846 ms with transfers, and 4.161 ms on one CPU thread."></a>
-<a href="https://github.com/MAlazmii/clustering-study"><img src="https://raw.githubusercontent.com/MAlazmii/clustering-study/062f95dd811b2c6c042ed3840c86c54b5aef8378/docs/images/kmeans-readme.png" width="342" alt="The same 600 overlapping synthetic points colored by generating group and k-means++ assignment. This fit had an adjusted Rand index of 0.714."></a>
+<a href="https://github.com/MAlazmii/gpu-reduction">
+<picture>
+  <source media="(max-width: 767px)" srcset="assets/projects/gpu-reduction-mobile.png">
+  <img src="assets/projects/gpu-reduction-preview.png" alt="A100 reduction for 1,048,577 values: median 0.025 ms for resident input and 0.846 ms with transfers." width="342">
+</picture>
+</a>
+<a href="https://github.com/MAlazmii/clustering-study">
+<picture>
+  <source media="(max-width: 767px)" srcset="assets/projects/clustering-study-mobile.png">
+  <img src="assets/projects/clustering-study-preview.png" alt="Generating groups and k-means++ assignments for the same 600 synthetic points, with adjusted Rand index 0.714." width="342">
+</picture>
+</a>
 </p>
 
 <p align="center">
-<a href="https://github.com/MAlazmii/mpi-sandpile-study"><img src="https://raw.githubusercontent.com/MAlazmii/mpi-sandpile-study/85ed51d5420676d36d87fe73444cfff7139fe995/figures/sandpile-readme.png" width="342" alt="The 8 × 8 serial reference grid for the centre-pile case after 256 steps. Numbers and colours show the final grain count in each cell."></a>
-<a href="https://github.com/MAlazmii/nbody-performance-study"><img src="https://raw.githubusercontent.com/MAlazmii/nbody-performance-study/27193d87c7112c23fe7e38ed4e62c8956e07cf9d/figures/nbody-readme.png" width="342" alt="Apple M1 runtimes for the supplied and revised solvers, with five runs per variant. The medians were 13.32 and 0.78 seconds, respectively."></a>
+<a href="https://github.com/MAlazmii/mpi-sandpile-study">
+<picture>
+  <source media="(max-width: 767px)" srcset="assets/projects/mpi-sandpile-study-mobile.png">
+  <img src="assets/projects/mpi-sandpile-study-preview.png" alt="Serial reference field for the 8 by 8 centre pile. All 12 recorded MPI cases match their reference grids." width="342">
+</picture>
+</a>
+<a href="https://github.com/MAlazmii/nbody-performance-study">
+<picture>
+  <source media="(max-width: 767px)" srcset="assets/projects/nbody-performance-study-mobile.png">
+  <img src="assets/projects/nbody-performance-study-preview.png" alt="All ten Apple M1 N-body samples, with medians of 13.32 seconds for the supplied solver and 0.78 for the submitted solver." width="342">
+</picture>
+</a>
 </p>
 
 ## Other projects
