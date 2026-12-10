@@ -1,14 +1,19 @@
-# Computational Studio artwork
+# Figure sources
 
-The SVG artwork in `assets/` was created for this profile. It is conceptual artwork, not a plotted experiment or benchmark.
+## Heat diffusion animation
 
-- `studio-header.svg`: projected toroidal wireframe with seven animated light traces. Animation is implemented inside the image and requires no scripts or external services.
-- `studio-header-static.svg`: matching static variant. The profile uses it when reduced motion is requested; the animated image also includes a reduced-motion rule.
-- `vision.svg`, `robotics.svg`, `simulation.svg`: matching conceptual illustrations for the profile chapters.
+The profile animation shows **21 snapshots** from the [serial C solver](https://github.com/MAlazmii/heat-mpi/blob/a2b58839f18b5d51d17c27a51d5887f4d7957897/src/heat.c) in Heat MPI. The solver evolves a sine-mode field on a unit square with 63 × 47 interior cells and fixed zero-temperature boundaries. Frames sample every 100 steps from 0 to 2,000 and all use the same dimensionless 0–1 colour scale.
 
-Palette: deep graphite, warm ivory, restrained teal, and a small warm-gold accent. The images carry their own background and work on both light and dark GitHub pages. All essential project text also appears as ordinary readable README text.
+`assets/heat-mpi-diffusion.gif` plays once for 3.34 seconds. `assets/heat-mpi-diffusion-still.png` shows the first and final computed fields for readers who prefer reduced motion. Playback time is separate from solver time.
 
-The notebook figures added to individual project READMEs are separate: those are original saved notebook outputs, with their provenance stated beside each image.
+To recreate the figures from a local Heat MPI clone, install its optional plotting dependencies and run [the renderer](tools/render_heat_animation.py) from this repository. The renderer builds the pinned serial source in a temporary directory and writes the new figures and provenance to the output directory.
+
+```sh
+python3 -m pip install -r ../heat-mpi/requirements-plot.txt
+python3 tools/render_heat_animation.py ../heat-mpi heat-animation-output
+```
+
+The previous wireframe banner remains in `assets/studio-header.svg` and `assets/studio-header-static.svg` as earlier profile artwork.
 
 ## Project images and technology marks
 
@@ -16,8 +21,6 @@ The notebook figures added to individual project READMEs are separate: those are
 - `webots-world.jpg` is the unchanged original project screenshot linked from the robotics repository's previous README: https://github.com/MBAalotaibi/roboticSimulationDevelopedIn-Webots/assets/76629831/39da9ed0-6dc8-46b6-8bde-7a7c27342870. The controller is based on a laboratory teaching scaffold; the profile makes no exclusive authorship claim over that scaffold.
 - `clustering-demo.svg` is an actual execution of the repository's unchanged k-means functions on deterministic synthetic data. It is explicitly not a coursework benchmark. Reproduce with `python examples/clustering_demo.py /path/to/Clustering-Algorithms/kmeans.py`; see the script for dependency and validation details.
 - Original static SVG word badges in `assets/tech/badges/` identify technologies used in the projects. Technology logos in `assets/tech/` come from [Devicon](https://github.com/devicons/devicon), under the MIT license preserved in `assets/tech/LICENSE`.
-
-The live profile uses the header, project images, and technology badges. The older conceptual chapter illustrations remain in the local studio archive.
 
 ## HPC and GPU results
 

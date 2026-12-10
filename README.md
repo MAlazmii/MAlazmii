@@ -1,79 +1,79 @@
+# Mohammed Alazmi
+
+I completed an MSc in High Performance Computing at the University of Edinburgh. For my [dissertation](#msc-dissertation), I ported a 2D CFD stencil to HIP and compared it with OpenMP target offload on an AMD MI210.
+
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/studio-header-static.svg">
-  <img src="assets/studio-header.svg" alt="M Alazmi — Computational Studio. From mathematical ideas to computational experiments." width="100%">
+  <source media="(prefers-reduced-motion: no-preference)" srcset="assets/heat-mpi-diffusion.gif">
+  <img src="assets/heat-mpi-diffusion-still.png" alt="Heat MPI serial solver output on a 63 by 47 grid, showing the warm centre cooling over 2,000 steps on a fixed temperature scale" width="760">
 </picture>
 
-### Hi, I'm Mohammed Alazmi.
-
-I explore **high-performance computing, GPU programming, and scientific software**, with supporting work in machine learning and computer vision. I build small, reproducible experiments to understand numerical methods, parallel execution, and the cost of moving data.
-
-My [MSc dissertation](#msc-dissertation) compares a HIP port of a CFD stencil with OpenMP target offload on an AMD MI210. The independent projects below include a heat solver, an A100 timing study, and a study of how data geometry affects k-means.
-
-**[Explore the projects ↓](#selected-projects)** &nbsp; · &nbsp; [Browse all repositories](https://github.com/MAlazmii?tab=repositories)
-
-<p>
-  <img src="assets/tech/badges/c.svg" alt="C" height="30">
-  <img src="assets/tech/badges/cplusplus.svg" alt="C++" height="30">
-  <img src="assets/tech/badges/cuda.svg" alt="CUDA" height="30">
-  <img src="assets/tech/badges/mpi.svg" alt="MPI" height="30">
-  <img src="assets/tech/badges/openmp.svg" alt="OpenMP" height="30">
-  <img src="assets/tech/badges/linux.svg" alt="Linux" height="30">
-  <img src="assets/tech/badges/python.svg" alt="Python" height="30">
-  <img src="assets/tech/badges/git.svg" alt="Git" height="30">
-</p>
+[Heat MPI](https://github.com/MAlazmii/heat-mpi) · 2,000 serial solver steps with fixed zero-temperature boundaries · [Open GIF](assets/heat-mpi-diffusion.gif)
 
 ## Selected projects
 
-### [Heat MPI](https://github.com/MAlazmii/heat-mpi)
+### MSc dissertation
 
-<p>A 2-D heat solver with a serial reference and distributed MPI implementation. Analytical checks and complete-field comparisons establish correctness; Linux validation covers Open MPI and MPICH.</p>
+**[HIP and OpenMP on an AMD MI210](https://github.com/MAlazmii/cfd-gpu-dissertation)**
+
+HIP took about half the time per iteration on the smallest grid. At the largest grid the runtimes were close. Across seven grid sizes, the OpenMP-to-HIP runtime ratio narrowed from **2.01× to 1.03×**. The case study includes all 70 recorded timings and explains the traffic model behind the bandwidth estimates.
+
 <p align="center">
-<a href="https://github.com/MAlazmii/heat-mpi"><img src="assets/heat-diffusion.png" alt="Actual heat solver output at the initial state and after 2,000 steps, using one temperature scale" width="760"></a><br>
-<sub>Actual serial solver output. Multi-node performance has not been measured.</sub>
+<a href="https://github.com/MAlazmii/cfd-gpu-dissertation/blob/main/figures/mi210-comparison.png"><img src="assets/dissertation-mi210-comparison.png" alt="Measured MI210 iteration times across seven grid sizes alongside effective bandwidth estimates compared with a measured Triad reference" width="760"></a>
 </p>
+
+<details>
+<summary>Iteration counts and HIP block shapes</summary>
+
+<p align="center">
+<a href="https://github.com/MAlazmii/cfd-gpu-dissertation/blob/main/figures/mi210-diagnostics.png"><img src="assets/dissertation-mi210-diagnostics.png" alt="Measured solver time by iteration count and relative runtime for nine HIP block shapes with 256 threads per block" width="760"></a>
+</p>
+
+</details>
 
 ### [GPU Reduction](https://github.com/MAlazmii/gpu-reduction)
 
-<p>A C++/CUDA reduction study separating resident GPU work from transfer-inclusive time. Correctness and Compute Sanitizer checks passed on an A100; CPU builds are checked with GCC and Clang.</p>
+For an array of 1,048,577 values on an NVIDIA A100, my C++/CUDA reduction took a median of **0.025 ms** with the data already on the GPU and **0.846 ms** including transfers. The chart shows the five repeats for each input size in that experiment.
+
 <p align="center">
-<a href="https://github.com/MAlazmii/gpu-reduction"><img src="assets/gpu-reduction-a100.png" alt="Three array-size panels on a shared logarithmic scale comparing single-thread CPU, resident GPU and transfer-inclusive timings" width="760"></a><br>
-<sub>Five repetitions per array size from the recorded A100 experiment.</sub>
+<a href="https://github.com/MAlazmii/gpu-reduction"><img src="assets/gpu-reduction-a100.png" alt="Three array-size panels on a shared logarithmic scale comparing single-thread CPU, resident GPU and transfer-inclusive timings" width="760"></a>
 </p>
+
+### [Heat MPI](https://github.com/MAlazmii/heat-mpi)
+
+Heat MPI solves the same 2D diffusion problem in C and with MPI. The MPI version divides the grid by rows. Its tests compare complete temperature fields against a reference, including cases where the grid does not divide evenly among ranks.
+
+<details>
+<summary>See the initial and final temperature fields</summary>
+
+<p align="center">
+<a href="https://github.com/MAlazmii/heat-mpi"><img src="assets/heat-diffusion.png" alt="Serial solver temperature fields at the start and after 2,000 steps, shown on one scale" width="760"></a>
+</p>
+
+</details>
 
 ### [Clustering Study](https://github.com/MAlazmii/clustering-study)
 
-<p>An independent NumPy study of random-start k-means, k-means++ and bisecting k-means. All 225 planned fits are recorded, with numerical checks, identical-start library comparisons and repeatable Linux validation.</p>
+Some k-means runs found poor partitions even on separated synthetic data, despite a median adjusted Rand index of 1.0. I compared three methods across 225 fits and kept the results for every seed so those failures are visible.
+
+<details>
+<summary>See the cluster geometry and full set of scores</summary>
+
 <p align="center">
 <a href="https://github.com/MAlazmii/clustering-study"><img src="assets/clustering-study-geometry.png" alt="Generating groups and k-means++ assignments for three fixed-seed geometries, with matching axes in each column" width="760"></a><br>
-<sub>Actual CPU results on generated data, using fixed seeds. Colors identify groups within each panel.</sub>
+<sub>Fixed seeds. Colours identify groups within each panel.</sub>
 </p>
-<details>
-<summary>See the results across every planned seed</summary>
 <p align="center">
-<a href="https://github.com/MAlazmii/clustering-study"><img src="assets/clustering-study-quality.png" alt="Adjusted Rand and silhouette scores for all 225 fits, with every fit, median, interquartile range and minimum–maximum range shown" width="760"></a><br>
-<sub>Five dataset seeds × five initialization seeds per method and geometry. Scores describe these generated datasets. The ranges are the observed minima and maxima.</sub>
+<a href="https://github.com/MAlazmii/clustering-study"><img src="assets/clustering-study-quality.png" alt="Adjusted Rand and silhouette scores for all 225 fits, including individual fits and medians" width="760"></a><br>
+<sub>The ranges describe the observed fits on generated data.</sub>
 </p>
+
 </details>
-
-### MSc dissertation
-
-#### [GPU acceleration of a 2D CFD stencil](https://github.com/MAlazmii/cfd-gpu-dissertation)
-
-<p>For my MSc dissertation at the University of Edinburgh, I ported a CFD stencil to HIP and compared it with OpenMP target offload on an AMD MI210. Across 70 recorded timings, the OpenMP-to-HIP runtime ratio narrowed from 2.01× on the smallest grid to 1.03× on the largest.</p>
-<p align="center">
-<a href="https://github.com/MAlazmii/cfd-gpu-dissertation/blob/main/figures/mi210-comparison.png"><img src="assets/dissertation-mi210-comparison.png" alt="Measured MI210 iteration times across seven grid sizes, alongside modeled effective bandwidth relative to a measured Triad reference" width="760"></a><br>
-<sub>Five sequential repeats per implementation and size. Effective bandwidth uses a stencil traffic model and a separate measured Triad reference.</sub>
-</p>
-<p align="center">
-<a href="https://github.com/MAlazmii/cfd-gpu-dissertation/blob/main/figures/mi210-diagnostics.png"><img src="assets/dissertation-mi210-diagnostics.png" alt="Measured solver time by iteration count and relative runtime for nine HIP block shapes with 256 threads per block" width="760"></a><br>
-<sub>Separate iteration-count and block-shape experiments. The case study documents their timing scope and the numerical checks.</sub>
-</p>
 
 ### MSc performance case studies
 
 #### [N-body Performance Study](https://github.com/MAlazmii/nbody-performance-study)
 
-<p>A Cirrus optimisation study with a fresh comparison on an Apple M1. Across five runs per version, the median for 20 steps fell from 13.32 s to 0.78 s using the same input and compiler flags. The saved snapshots matched at 20 and 100 steps.</p>
+<p>I changed the C solver to compute each pair’s interaction once and update both particles. On an Apple M1, the median for 20 steps fell from 13.32 s to 0.78 s with the same input and compiler flags. The saved snapshots matched at 20 and 100 steps.</p>
 <details>
 <summary>View measured timings</summary>
 
@@ -99,7 +99,7 @@ My [MSc dissertation](#msc-dissertation) compares a HIP port of a CFD stencil wi
 
 #### [MPI Sandpile Study](https://github.com/MAlazmii/mpi-sandpile-study)
 
-<p>An ARCHER2 scaling study of a two-dimensional MPI sandpile. A temporary local build matched an independent serial reference cell for cell in all 12 checks, including runs with eight ranks.</p>
+<p>I split a 2D sandpile across MPI ranks and ran it on ARCHER2. A later local rebuild matched an independent serial reference cell for cell in all 12 checks, including runs with eight ranks.</p>
 <details>
 <summary>View measured timings</summary>
 
@@ -155,10 +155,21 @@ Historical notebook output, not a new training run. [Read the experiment's scope
 
 ## Programming foundations
 
+<p>
+  <img src="assets/tech/badges/c.svg" alt="C" height="30">
+  <img src="assets/tech/badges/cplusplus.svg" alt="C++" height="30">
+  <img src="assets/tech/badges/cuda.svg" alt="CUDA" height="30">
+  <img src="assets/tech/badges/mpi.svg" alt="MPI" height="30">
+  <img src="assets/tech/badges/openmp.svg" alt="OpenMP" height="30">
+  <img src="assets/tech/badges/linux.svg" alt="Linux" height="30">
+  <img src="assets/tech/badges/python.svg" alt="Python" height="30">
+  <img src="assets/tech/badges/git.svg" alt="Git" height="30">
+</p>
+
 Coursework and smaller exercises are grouped by language, with original source credits and setup notes in each collection.
 
 [Java](https://github.com/MAlazmii/java-programming) · [C](https://github.com/MAlazmii/c-programming) · [Haskell](https://github.com/MAlazmii/haskell-programming) · [Web fundamentals](https://github.com/MAlazmii/web-fundamentals) · [Swift examples](https://github.com/MAlazmii/swift_laps)
 
 ---
 
-<p align="center"><sub><a href="ARTWORK.md">Artwork &amp; image credits</a> · Animation respects reduced-motion preferences</sub></p>
+[Figure sources and reproduction notes](ARTWORK.md) · [All repositories](https://github.com/MAlazmii?tab=repositories)
