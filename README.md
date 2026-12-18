@@ -1,12 +1,18 @@
 # Mohammed Alazmi
 
-**MSc High Performance Computing · University of Edinburgh**
+**MSc High Performance Computing · University of Edinburgh, EPCC**
+
+I build and test parallel solvers in C++, CUDA and HIP. I also work on machine learning and Python applications, from clustering experiments to a Flask API for retail sales forecasts.
+
+- **GPU computing** · [MI210 dissertation benchmarks](https://github.com/MAlazmii/cfd-gpu-dissertation) · [CUDA reduction on an A100](https://github.com/MAlazmii/gpu-reduction)
+- **Machine learning** · [Clustering algorithms and 225 trials](https://github.com/MAlazmii/clustering-study) · [Fashion-MNIST classification](https://github.com/MAlazmii/ImageClassificationWithCNN_)
+- **Software engineering** · [Flask API and tests](https://github.com/MAlazmii/Walmart-Sales-prediction-project) · [Serial and MPI solvers in C](https://github.com/MAlazmii/heat-mpi)
 
 ## MSc dissertation
 
 I ported a 2D CFD stencil to HIP and compared it with OpenMP offload on an AMD MI210. Across seven grid sizes, the OpenMP-to-HIP runtime ratio fell from **2.01× on the smallest grid to 1.03× on the largest**.
 
-**[Read the case study](https://github.com/MAlazmii/cfd-gpu-dissertation)** · [70 timing runs (CSV)](https://github.com/MAlazmii/cfd-gpu-dissertation/blob/main/data/mi210-timings.csv) · [Evidence release](https://github.com/MAlazmii/cfd-gpu-dissertation/releases/tag/evidence-v1.0.0)
+**[Read the case study](https://github.com/MAlazmii/cfd-gpu-dissertation)** · [70 timing runs (CSV)](https://github.com/MAlazmii/cfd-gpu-dissertation/blob/main/data/mi210-timings.csv) · [Timing boundaries](https://github.com/MAlazmii/cfd-gpu-dissertation/blob/main/docs/evidence.md#main-gpu-comparison) · [Evidence release](https://github.com/MAlazmii/cfd-gpu-dissertation/releases/tag/evidence-v1.0.0)
 
 <details>
 <summary>Full MI210 comparison and tuning charts</summary>
@@ -36,7 +42,7 @@ Watch the warm centre cool over 2,000 steps on a 63 × 47 grid. The moving marke
 
 <a name="selected-projects"></a>
 
-## Pinned projects
+## Selected projects
 
 **[MSc Dissertation](https://github.com/MAlazmii/cfd-gpu-dissertation)**<br>HIP and OpenMP offload measured on an AMD MI210 · [Recreate the charts](https://github.com/MAlazmii/cfd-gpu-dissertation#recreate-the-charts)
 
@@ -57,7 +63,7 @@ Watch the warm centre cool over 2,000 steps on a 63 × 47 grid. The moving marke
 <a href="https://github.com/MAlazmii/cfd-gpu-dissertation">
 <picture>
   <source media="(max-width: 767px)" srcset="assets/projects/dissertation-mobile.png">
-  <img src="assets/projects/dissertation-preview.png" alt="AMD MI210 results: HIP speedup narrows from 2.01 times to 1.03 times as the grid grows." width="342">
+  <img src="assets/projects/dissertation-preview.png" alt="AMD MI210 results: The measured OpenMP-to-HIP runtime ratio falls from 2.01 to 1.03 as the grid grows." width="342">
 </picture>
 </a>
 <a href="https://github.com/MAlazmii/heat-mpi">
