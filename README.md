@@ -5,7 +5,7 @@ I build machine learning models in Python and parallel simulations in C++, CUDA 
 **MSc High Performance Computing** · University of Edinburgh, EPCC<br>
 **BSc Computer Science** · University of Liverpool
 
-[LinkedIn](https://www.linkedin.com/in/mohammed-alazmi-uol/) · [All repositories](https://github.com/MAlazmii?tab=repositories)
+[Portfolio & CV](https://malazmii.github.io/) · [LinkedIn](https://www.linkedin.com/in/mohammed-alazmi-uol/) · [All repositories](https://github.com/MAlazmii?tab=repositories)
 
 ## Selected projects
 
