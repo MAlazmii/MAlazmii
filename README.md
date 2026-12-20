@@ -1,18 +1,38 @@
 # Mohammed Alazmi
 
-**MSc High Performance Computing · University of Edinburgh, EPCC**
+I build machine learning models in Python and parallel simulations in C++, CUDA and HIP. I use reference implementations to check my results and measure how moving data affects performance.
 
-I build and test parallel solvers in C++, CUDA and HIP. I also work on machine learning and Python applications, from clustering experiments to a Flask API for retail sales forecasts.
+**MSc High Performance Computing** · University of Edinburgh, EPCC<br>
+**BSc Computer Science** · University of Liverpool
 
-- **GPU computing** · [MI210 dissertation benchmarks](https://github.com/MAlazmii/cfd-gpu-dissertation) · [CUDA reduction on an A100](https://github.com/MAlazmii/gpu-reduction)
-- **Machine learning** · [Clustering algorithms and 225 trials](https://github.com/MAlazmii/clustering-study) · [Fashion-MNIST classification](https://github.com/MAlazmii/ImageClassificationWithCNN_)
-- **Software engineering** · [Flask API and tests](https://github.com/MAlazmii/Walmart-Sales-prediction-project) · [Serial and MPI solvers in C](https://github.com/MAlazmii/heat-mpi)
+[LinkedIn](https://www.linkedin.com/in/mohammed-alazmi-uol/) · [All repositories](https://github.com/MAlazmii?tab=repositories)
+
+## Selected projects
+
+### Machine learning
+
+- **[Image classification with a CNN](https://github.com/MAlazmii/ImageClassificationWithCNN_#recorded-result)** · My TensorFlow/Keras model reached **90.84% accuracy** on 10,000 held-out grayscale images. The [archived notebook](https://github.com/MAlazmii/ImageClassificationWithCNN_/blob/014de21a5c4da6ae72fee4afc95c6ca6afef7d8c/ImageClassificationWithCNN.ipynb) records the test result and a partial training log.
+- **[Clustering study](https://github.com/MAlazmii/clustering-study#what-the-recorded-run-shows)** · I compared three k-means methods across **225 fits** on synthetic data. All 150 comparisons with scikit-learn produced the same partitions when both implementations started from the same centres. [Rerun the experiment](https://github.com/MAlazmii/clustering-study#rerun-the-experiment).
+
+<details>
+<summary>Training curves and clustering results</summary>
+
+![Recorded training and validation accuracy and loss for the image classifier](assets/training-curves.png)
+
+![Clustering quality across separated, overlapping and stretched synthetic datasets](assets/clustering-study-quality.png)
+
+</details>
+
+### GPU and parallel computing
+
+- **[3D wave simulation](https://github.com/MAlazmii/MAlazmii/blob/main/h100-wave-solver.md)** · I added a CUDA backend to an MPI solver. Eight NVIDIA H100 GPUs advanced a 512³ grid through ten steps in 0.522 s, or **2.57 billion grid-point updates per second**. [Check the calculation and CPU validation](https://github.com/MAlazmii/MAlazmii/blob/main/h100-wave-solver.md#checking-the-result).
+- **[CUDA reduction](https://github.com/MAlazmii/gpu-reduction)** · Summing 1,048,577 values on an A100 took a median **0.025 ms** with the input already on the GPU and **0.846 ms** including transfers. [Run the CPU reference](https://github.com/MAlazmii/gpu-reduction#run-the-cpu-reference).
 
 ## MSc dissertation
 
-I ported a 2D CFD stencil to HIP and compared it with OpenMP offload on an AMD MI210. Across seven grid sizes, the OpenMP-to-HIP runtime ratio fell from **2.01× on the smallest grid to 1.03× on the largest**.
+For my [GPU fluid solver study](https://github.com/MAlazmii/cfd-gpu-dissertation), I ported a 2D stencil to HIP and compared it with OpenMP offload on an AMD MI210. Across seven grid sizes, the ratio of mean OpenMP time to HIP time fell from **2.01× to 1.03×**. Only the OpenMP timer included device allocation, which can affect short runs most.
 
-**[Read the case study](https://github.com/MAlazmii/cfd-gpu-dissertation)** · [70 timing runs (CSV)](https://github.com/MAlazmii/cfd-gpu-dissertation/blob/main/data/mi210-timings.csv) · [Timing boundaries](https://github.com/MAlazmii/cfd-gpu-dissertation/blob/main/docs/evidence.md#main-gpu-comparison) · [Evidence release](https://github.com/MAlazmii/cfd-gpu-dissertation/releases/tag/evidence-v1.0.0)
+[70 recorded timings](https://github.com/MAlazmii/cfd-gpu-dissertation/blob/main/data/mi210-timings.csv) · [Timing boundaries](https://github.com/MAlazmii/cfd-gpu-dissertation/blob/main/docs/evidence.md#main-gpu-comparison) · [Recreate the charts](https://github.com/MAlazmii/cfd-gpu-dissertation#recreate-the-charts) · [Evidence release](https://github.com/MAlazmii/cfd-gpu-dissertation/releases/tag/evidence-v1.0.0)
 
 <details>
 <summary>Full MI210 comparison and tuning charts</summary>
@@ -29,7 +49,7 @@ I ported a 2D CFD stencil to HIP and compared it with OpenMP offload on an AMD M
 
 ## [Heat MPI](https://github.com/MAlazmii/heat-mpi)
 
-Watch the warm centre cool over 2,000 steps on a 63 × 47 grid. The moving marker tracks the peak temperature on the same fixed scale as the field.
+I checked a parallel C solver against complete reference grids. In this [serial example](https://github.com/MAlazmii/heat-mpi#quick-start), watch the warm centre cool over 2,000 steps on a 63 × 47 grid. The moving marker tracks the peak temperature on the same fixed scale as the field.
 
 <picture>
   <source media="(max-width: 767px) and (prefers-reduced-motion: no-preference)" srcset="assets/heat-mpi-diffusion-mobile.gif">
@@ -40,21 +60,10 @@ Watch the warm centre cool over 2,000 steps on a 63 × 47 grid. The moving marke
 
 [Compare the first and last frames](assets/heat-mpi-diffusion-still.png) · [Mobile animation](assets/heat-mpi-diffusion-mobile.gif) · [Desktop animation](assets/heat-mpi-diffusion.gif)
 
-<a name="selected-projects"></a>
+## More projects
 
-## Selected projects
-
-**[MSc Dissertation](https://github.com/MAlazmii/cfd-gpu-dissertation)**<br>HIP and OpenMP offload measured on an AMD MI210 · [Recreate the charts](https://github.com/MAlazmii/cfd-gpu-dissertation#recreate-the-charts)
-
-**[Heat MPI](https://github.com/MAlazmii/heat-mpi)**<br>Serial and parallel C solvers checked against complete reference grids · [Run the C/MPI solver](https://github.com/MAlazmii/heat-mpi#quick-start)
-
-**[GPU Reduction](https://github.com/MAlazmii/gpu-reduction)**<br>On an A100, median runtime rose from 0.025 ms to 0.846 ms with host–device transfers included · [Run the CPU reference](https://github.com/MAlazmii/gpu-reduction#run-the-cpu-reference)
-
-**[Clustering Study](https://github.com/MAlazmii/clustering-study)**<br>225 fits on synthetic data, including 150 partition checks against scikit-learn with identical initial centres · [Rerun the study](https://github.com/MAlazmii/clustering-study#rerun-the-experiment)
-
-**[MPI Sandpile](https://github.com/MAlazmii/mpi-sandpile-study)**<br>12 parallel grids matched an independent serial reference cell for cell · [See the grid checks](https://github.com/MAlazmii/mpi-sandpile-study#exact-grid-check-on-a-local-machine)
-
-**[N-body Performance](https://github.com/MAlazmii/nbody-performance-study)**<br>Median runtime for 20 steps fell from 13.32 s to 0.78 s on an Apple M1 · [See the M1 timings](https://github.com/MAlazmii/nbody-performance-study#fresh-local-comparison)
+- **[MPI sandpile](https://github.com/MAlazmii/mpi-sandpile-study#exact-grid-check-on-a-local-machine)** · All 12 parallel grids matched an independent serial reference cell for cell.
+- **[N-body simulation](https://github.com/MAlazmii/nbody-performance-study#fresh-local-comparison)** · On an Apple M1, median runtime for 20 steps fell from 13.32 s to 0.78 s.
 
 <details>
 <summary>View six project figures</summary>
@@ -63,7 +72,7 @@ Watch the warm centre cool over 2,000 steps on a 63 × 47 grid. The moving marke
 <a href="https://github.com/MAlazmii/cfd-gpu-dissertation">
 <picture>
   <source media="(max-width: 767px)" srcset="assets/projects/dissertation-mobile.png">
-  <img src="assets/projects/dissertation-preview.png" alt="AMD MI210 results: The measured OpenMP-to-HIP runtime ratio falls from 2.01 to 1.03 as the grid grows." width="342">
+  <img src="assets/projects/dissertation-preview.png" alt="The measured AMD MI210 OpenMP-to-HIP runtime ratio falls from 2.01 to 1.03 as the grid grows." width="342">
 </picture>
 </a>
 <a href="https://github.com/MAlazmii/heat-mpi">
@@ -78,7 +87,7 @@ Watch the warm centre cool over 2,000 steps on a 63 × 47 grid. The moving marke
 <a href="https://github.com/MAlazmii/gpu-reduction">
 <picture>
   <source media="(max-width: 767px)" srcset="assets/projects/gpu-reduction-mobile.png">
-  <img src="assets/projects/gpu-reduction-preview.png" alt="A100 reduction for 1,048,577 values: median 0.025 ms for resident input and 0.846 ms with transfers." width="342">
+  <img src="assets/projects/gpu-reduction-preview.png" alt="Reducing 1,048,577 values on an A100 took a median 0.025 ms for resident input and 0.846 ms with transfers." width="342">
 </picture>
 </a>
 <a href="https://github.com/MAlazmii/clustering-study">
@@ -106,11 +115,12 @@ Watch the warm centre cool over 2,000 steps on a 63 × 47 grid. The moving marke
 
 </details>
 
-## Other projects
+<details>
+<summary>More experiments in parallel computing</summary>
 
-### [OpenMP Adaptive Quadrature](https://github.com/MAlazmii/openmp-adaptive-quadrature)
+#### [OpenMP Adaptive Quadrature](https://github.com/MAlazmii/openmp-adaptive-quadrature)
 
-<p>A recursive integration study with OpenMP tasks. On the local rebuild, the median fell from 33.95 s to 9.33 s at one versus four requested threads. The estimate differed from the analytical reference by about 1.27 × 10⁻⁴.</p>
+<p>A recursive integration study with OpenMP tasks. On the local rebuild, median runtime fell from 33.95 s with one requested thread to 9.33 s with four. The estimate differed from the analytical reference by about 1.27 × 10⁻⁴.</p>
 <details>
 <summary>View measured timings</summary>
 
@@ -121,9 +131,11 @@ Watch the warm centre cool over 2,000 steps on a 63 × 47 grid. The moving marke
 
 </details>
 
-### [Brain signal simulation](https://github.com/MAlazmii/brain-signal-simulation)
+#### [Brain signal simulation](https://github.com/MAlazmii/brain-signal-simulation)
 
 A C simulation of how signals move through a network of neurons and nerves, with a serial baseline and an experimental MPI version.
+
+</details>
 
 <details>
 <summary>Earlier projects, tools and coursework</summary>
@@ -132,7 +144,7 @@ A C simulation of how signals move through a network of neurons and nerves, with
 
 #### [Image filtering and feature matching](https://github.com/MAlazmii/2D-Convolution-SIFT-FeatureMatching)
 
-<p>Custom image filters, ORB keypoints, and SIFT/ORB matching: exploring how local image structure becomes a set of correspondences.</p>
+<p>I used image filters and SIFT and ORB descriptors to find corresponding points between photographs.</p>
 <p align="center">
 <a href="https://github.com/MAlazmii/2D-Convolution-SIFT-FeatureMatching"><img src="assets/feature-matches.png" alt="Saved feature-matching output connecting corresponding points between photographs" width="600"></a>
 <sub>Original saved notebook output</sub>
@@ -146,31 +158,19 @@ A C simulation of how signals move through a network of neurons and nerves, with
 <sub>Original project screenshot</sub>
 </p>
 
-## Also in the lab
-
-**[Image classification with a CNN](https://github.com/MAlazmii/ImageClassificationWithCNN_)** — a TensorFlow/Keras study in grayscale image recognition, with training curves and saved evaluation outputs.
-
-<details>
-<summary>See the recorded learning curves</summary>
-
-![Original saved CNN training curves](assets/training-curves.png)
-
-Historical notebook output, not a new training run. [Read the experiment's scope and limitations](https://github.com/MAlazmii/ImageClassificationWithCNN_).
-
-</details>
+### Additional coursework
 
 - **[Earlier clustering coursework](https://github.com/MAlazmii/Clustering-Algorithms)** — the original learning project, kept separate from the independently implemented Clustering Study above.
-- **[Sales prediction prototype](https://github.com/MAlazmii/Walmart-Sales-prediction-project)** — a Flask interface connecting model inference to CSV-backed inventory charts.
 - **[Geometric GUI](https://github.com/MAlazmii/GUI-Application)** — a small C# application for drawing lines and finding their intersections.
 
-## Apps and algorithms
+### Apps and algorithms
 
 - **[Campus and mural map](https://github.com/MAlazmii/UOL_Map)** — a Swift coursework app exploring maps, location, and saved favourites.
 - **[Wheel of Fortune](https://github.com/MAlazmii/Swift-WheelofFortune)** — a UIKit word game with phrase categories and scoring.
-- **[Data cleaning](https://github.com/MAlazmii/Data_Processing)** — a JavaScript exercise in validating and normalizing CSV records.
+- **[Data cleaning](https://github.com/MAlazmii/Data_Processing)** — a JavaScript exercise in validating and normalising CSV records.
 - **[Square grouping](https://github.com/MAlazmii/Square-Grouping-problem)** — dynamic programming for partitioning a sequence into consecutive groups.
 
-## Programming foundations
+### Programming foundations
 
 <p>
   <img src="assets/tech/badges/c.svg" alt="C" height="30">
@@ -191,4 +191,4 @@ Coursework and smaller exercises are grouped by language, with original source c
 
 ---
 
-[Figure sources and reproduction notes](ARTWORK.md) · [All repositories](https://github.com/MAlazmii?tab=repositories)
+[Figure sources and reproduction notes](ARTWORK.md)
