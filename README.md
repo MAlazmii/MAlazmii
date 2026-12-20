@@ -1,6 +1,6 @@
 # Mohammed Alazmi
 
-I build machine learning models in Python and parallel simulations in C++, CUDA and HIP. I use reference implementations to check my results and measure how moving data affects performance.
+I build machine learning models in Python and parallel simulations in C++, CUDA and HIP. I check numerical results against reference implementations and measure how data transfers affect performance.
 
 **MSc High Performance Computing** · University of Edinburgh, EPCC<br>
 **BSc Computer Science** · University of Liverpool
@@ -11,8 +11,10 @@ I build machine learning models in Python and parallel simulations in C++, CUDA 
 
 ### Machine learning
 
-- **[Image classification with a CNN](https://github.com/MAlazmii/ImageClassificationWithCNN_#recorded-result)** · My TensorFlow/Keras model reached **90.84% accuracy** on 10,000 held-out grayscale images. The [archived notebook](https://github.com/MAlazmii/ImageClassificationWithCNN_/blob/014de21a5c4da6ae72fee4afc95c6ca6afef7d8c/ImageClassificationWithCNN.ipynb) records the test result and a partial training log.
-- **[Clustering study](https://github.com/MAlazmii/clustering-study#what-the-recorded-run-shows)** · I compared three k-means methods across **225 fits** on synthetic data. All 150 comparisons with scikit-learn produced the same partitions when both implementations started from the same centres. [Rerun the experiment](https://github.com/MAlazmii/clustering-study#rerun-the-experiment).
+- **[PyTorch inference benchmark](https://github.com/MAlazmii/inference-benchmark#cpu-results)** · With PyTorch set to one CPU thread, increasing the batch size from 1 to 128 raised FP32 throughput from **17,676 to 38,768 images/s**. Median batch latency rose from 0.056 to 3.144 ms. [Reproduce the experiment](https://github.com/MAlazmii/inference-benchmark#reproduce-the-experiment).
+- **[Retail sales forecasting](https://github.com/MAlazmii/Walmart-Sales-prediction-project)** · I compared five regressors using weekly sales data and built a Flask API that maps 14 inputs to the model’s training columns. The API matched the saved model’s whole-dollar predictions on [three synthetic requests](https://github.com/MAlazmii/Walmart-Sales-prediction-project/blob/main/tests/test_saved_model.py).
+- **[Image classification with a CNN](https://github.com/MAlazmii/ImageClassificationWithCNN_#recorded-result)** · My [archived TensorFlow/Keras notebook](https://github.com/MAlazmii/ImageClassificationWithCNN_/blob/014de21a5c4da6ae72fee4afc95c6ca6afef7d8c/ImageClassificationWithCNN.ipynb) records **90.84% test accuracy** on 10,000 held-out images. The saved training log is incomplete.
+- **[Clustering study](https://github.com/MAlazmii/clustering-study#what-the-recorded-run-shows)** · I compared three k-means methods across **225 fits** on synthetic data. My NumPy implementation matched scikit-learn in all 150 tests that used identical starting centres. [Rerun the experiment](https://github.com/MAlazmii/clustering-study#rerun-the-experiment).
 
 <details>
 <summary>Training curves and clustering results</summary>
