@@ -1,17 +1,25 @@
 # Mohammed Alazmi
 
-I build machine learning models in Python and parallel simulations in C++, CUDA and HIP. I check numerical results against reference implementations and measure how data transfers affect performance.
+I build and test machine learning models and parallel simulations in Python, C++, CUDA and HIP.
 
 **MSc High Performance Computing** · University of Edinburgh, EPCC<br>
 **BSc Computer Science** · University of Liverpool
 
 [Portfolio & CV](https://malazmii.github.io/) · [LinkedIn](https://www.linkedin.com/in/mohammed-alazmi-uol/) · [All repositories](https://github.com/MAlazmii?tab=repositories)
 
-## Selected projects
+## Selected work
+
+- **[PyTorch inference](https://malazmii.github.io/#inference)** · On one CPU thread, batch 32 was fastest within an illustrative 2 ms p95 batch limit. It processed **31,584 images/s**. [Inspect the timings](https://github.com/MAlazmii/inference-benchmark#cpu-results) or [see what changed with a simulated queue](https://github.com/MAlazmii/inference-benchmark/blob/main/STREAM.md).
+- **[GPU fluid simulation](https://malazmii.github.io/mi210/)** · Across seven grids, the ratio of OpenMP to HIP time fell from **2.01× to 1.03×**. Only the OpenMP timer included allocation. [Compare all 70 timings](https://github.com/MAlazmii/cfd-gpu-dissertation/blob/main/data/mi210-timings.csv).
+- **[Timeline Explorer](https://malazmii.github.io/timeline-explorer/)** · I led a six-person team, built the Streamlit timeline and wrote 17 tests. This separate browser demo uses fictional papers to show the path from a search result to a chart.
+
+<details>
+<summary>More machine learning projects and evaluation results</summary>
 
 ### Machine learning
 
-- **[PyTorch inference benchmark](https://github.com/MAlazmii/inference-benchmark#cpu-results)** · With PyTorch set to one CPU thread, increasing the batch size from 1 to 128 raised FP32 throughput from **17,676 to 38,768 images/s**. Median batch latency rose from 0.056 to 3.144 ms. [Reproduce the experiment](https://github.com/MAlazmii/inference-benchmark#reproduce-the-experiment).
+- **[Predicting football results](https://malazmii.github.io/football/)** · A random forest classified **877 of 1,786** matches correctly, 160 more than the baseline. It missed all 456 draws. [Evaluation code and aggregate results](https://github.com/MAlazmii/malazmii.github.io/tree/main/football).
+
 - **[Retail sales forecasting](https://github.com/MAlazmii/Walmart-Sales-prediction-project)** · I compared five regressors using weekly sales data and built a Flask API that maps 14 inputs to the model’s training columns. The API matched the saved model’s whole-dollar predictions on [three synthetic requests](https://github.com/MAlazmii/Walmart-Sales-prediction-project/blob/main/tests/test_saved_model.py).
 - **[Image classification with a CNN](https://github.com/MAlazmii/ImageClassificationWithCNN_#recorded-result)** · My [archived TensorFlow/Keras notebook](https://github.com/MAlazmii/ImageClassificationWithCNN_/blob/014de21a5c4da6ae72fee4afc95c6ca6afef7d8c/ImageClassificationWithCNN.ipynb) records **90.84% test accuracy** on 10,000 held-out images. The saved training log is incomplete.
 - **[Clustering study](https://github.com/MAlazmii/clustering-study#what-the-recorded-run-shows)** · I compared three k-means methods across **225 fits** on synthetic data. My NumPy implementation matched scikit-learn in all 150 tests that used identical starting centres. [Rerun the experiment](https://github.com/MAlazmii/clustering-study#rerun-the-experiment).
@@ -25,10 +33,15 @@ I build machine learning models in Python and parallel simulations in C++, CUDA 
 
 </details>
 
+</details>
+
 ### GPU and parallel computing
 
 - **[3D wave simulation](https://github.com/MAlazmii/MAlazmii/blob/main/h100-wave-solver.md)** · I added a CUDA backend to an MPI solver. Eight NVIDIA H100 GPUs advanced a 512³ grid through ten steps in 0.522 s, or **2.57 billion grid-point updates per second**. [Check the calculation and CPU validation](https://github.com/MAlazmii/MAlazmii/blob/main/h100-wave-solver.md#checking-the-result).
 - **[CUDA reduction](https://github.com/MAlazmii/gpu-reduction)** · Summing 1,048,577 values on an A100 took a median **0.025 ms** with the input already on the GPU and **0.846 ms** including transfers. [Run the CPU reference](https://github.com/MAlazmii/gpu-reduction#run-the-cpu-reference).
+
+<details>
+<summary>Dissertation methods, figures and additional parallel programs</summary>
 
 ## MSc dissertation
 
@@ -136,6 +149,8 @@ I checked a parallel C solver against complete reference grids. In this [serial 
 #### [Brain signal simulation](https://github.com/MAlazmii/brain-signal-simulation)
 
 A C simulation of how signals move through a network of neurons and nerves, with a serial baseline and an experimental MPI version.
+
+</details>
 
 </details>
 
